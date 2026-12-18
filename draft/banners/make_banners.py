@@ -88,6 +88,12 @@ def html(name, title, subs, tag, kind, logos):
     right = ""
     if kind:
         right = f'<svg width="{w}" height="{h}" style="position:absolute;inset:0">{motif(kind, w, h, c1, c2, c3, bg)}</svg>'
+    if big and kind == "wave" and not logos:   # no logo: draw the motif inside the same white box the logos use
+        hs = [30, 60, 100, 70, 130, 90, 50, 110, 80, 40, 20]
+        bw, bh = 300, h - 80
+        bars = "".join(f'<rect x="{(bw-len(hs)*20+10)/2+i*20}" y="{bh/2-v/2}" width="10" height="{v}" rx="5" fill="{c1 if v>=100 else c3}"/>' for i, v in enumerate(hs))
+        right = (f'<div style="position:absolute;right:40px;top:40px;bottom:40px;width:300px;background:#fff;border-radius:12px">'
+                 f'<svg width="{bw}" height="{bh}">{bars}</svg></div>')
     if logos:
         imgs = "".join(f'<img src="file://{OUT/l}" style="width:78%;max-height:80%;object-fit:contain">' for l in logos)
         plus = f'<span style="font:700 34px Inter;color:{ink}">+</span>' if len(logos) > 1 else ""
