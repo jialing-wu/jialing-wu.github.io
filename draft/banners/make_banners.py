@@ -63,6 +63,12 @@ def motif(kind, w, h, A, A2, A3, bg):
         return "".join(f'<rect x="{x0+20+i*48}" y="{h-40-(i+1)*30}" width="48" height="{(i+1)*30}" fill="{A if i==3 else (A3 if i%2 else A4)}"/>' for i in range(4)) + f'<circle cx="{x0+20+3*48+24}" cy="{h-40-4*30-22}" r="12" fill="{A}"/>'
     return ""
 
+# right edge, top, bottom of each motif as drawn on a 560x200 card
+FIT = {"multilevel": (548.8, 24, 182), "bars": (536.8, 20, 170), "steps": (536.8, 6, 160),
+       "grid": (544.8, 18, 184), "robot": (514.8, 50, 172), "wind": (522.4, 17, 200)}
+
+BARE = {"res-otter"}   # logos drawn straight on the card
+
 BANNERS = [
   ("teach-appam",       "AI Peer Learning Lab", ["APPAM 2026", "Boston, MA"], "Workshop", "lab", None),
   ("teach-otter",       "Multilevel Modeling",  ["OTTER Workshop", "The Ohio State University"], "Workshop", "multilevel", None),
@@ -88,17 +94,29 @@ def html(name, title, subs, tag, kind, logos):
     sub = "".join(f"<div>{s}</div>" for s in subs)
     right = ""
     if kind:
-        right = f'<svg width="{w}" height="{h}" style="position:absolute;inset:0">{motif(kind, w, h, c1, c2, c3, bg)}</svg>'
+        g = motif(kind, w, h, c1, c2, c3, bg)
+        if kind in FIT and not big:   # keep the motif inside a safe area: 32px top/bottom, 30px right
+            x1, y0, y1 = FIT[kind]
+            sc = min(1, 136 / (y1 - y0))
+            if kind == "wind":    # tower stays anchored to the bottom edge
+                g = f'<g transform="translate({530-sc*x1} {h-sc*h}) scale({sc})">{g}</g>'
+            else:
+                g = f'<g transform="translate({530-sc*x1} {h/2-sc*(y0+y1)/2}) scale({sc})">{g}</g>'
+        right = f'<svg width="{w}" height="{h}" style="position:absolute;inset:0">{g}</svg>'
     if big and kind == "wave" and not logos:   # no logo: draw the motif inside the same white box the logos use
         hs = [30, 60, 100, 70, 130, 90, 50, 110, 80, 40, 20]
         bw, bh = 300, h - 80
         bars = "".join(f'<rect x="{(bw-len(hs)*20+10)/2+i*20}" y="{bh/2-v/2}" width="10" height="{v}" rx="5" fill="{c1 if v>=100 else c3}"/>' for i, v in enumerate(hs))
-        right = (f'<div style="position:absolute;right:40px;top:40px;bottom:40px;width:300px;background:#fff;border-radius:12px">'
+        right = (f'<div style="position:absolute;right:40px;top:40px;bottom:40px;width:300px;">'
                  f'<svg width="{bw}" height="{bh}">{bars}</svg></div>')
     if logos:
         imgs = "".join(f'<img src="file://{OUT/l}" style="width:78%;max-height:80%;object-fit:contain">' for l in logos)
         plus = f'<span style="font:700 34px Inter;color:{ink}">+</span>' if len(logos) > 1 else ""
         if plus: imgs = imgs.replace('"><img', f'">{plus}<img', 1)
+        if name in BARE:
+            right = f'<img src="file://{OUT/logos[0]}" style="position:absolute;right:44px;top:26px;height:{h-52}px">'
+            logos = None
+    if logos:
         m, bw, br = (40, 300, 12) if big else (27, 200, 8)   # small cards use the same box, scaled
         right = (f'<div style="position:absolute;right:{m}px;top:{m}px;bottom:{m}px;width:{bw}px;background:#fff;border-radius:{br}px;'
                  f'display:flex;align-items:center;justify-content:center;gap:14px">{imgs}</div>')
