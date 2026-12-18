@@ -16,7 +16,7 @@ INK = "#22302C"
 PAPER, PINE, PINE_MID, PINE_SOFT, TAPE = "#E1EAE6", "#2F5D50", "#8FAFA4", "#C9D9D2", "#F6E7B4"
 THEMES = {k: (PAPER, INK, PINE, PINE_MID, PINE_SOFT) for k in [
   "teach-appam", "teach-otter", "teach-lpa", "teach-foundations", "teach-xrp", "teach-wind",
-  "res-thelab", "res-wiki", "res-talks", "res-osu", "proj-xrp", "proj-e4usa", "proj-multimodal"]}
+  "res-thelab", "res-wiki", "res-talks", "res-osu", "res-otter", "proj-xrp", "proj-e4usa", "proj-multimodal"]}
 
 def motif(kind, w, h, A, A2, A3, bg):
     A4 = A3
@@ -74,6 +74,7 @@ BANNERS = [
   ("res-wiki",          "Community Wiki",       ["Engineering Education", "Community Resource"], "Resource", "grid", None),
   ("res-talks",         "Theory Talks",         ["Engineering Education", "Podcast on Spotify"], "Podcast", "wave", None),
   ("res-osu",           "OSU EED PhD",          ["Engineering Education", "PhD Program"], "Program", "steps", None),
+  ("res-otter",         "OTTER",                ["Open Toolkit for Training", "in Education Research"], "Collective", None, ["logo-otter.png"]),
   ("proj-xrp",          "Exploring Robotics Pathways", ["e4usa × FIRST · NSF-funded"], "Project", None, ["logo-xrp.png"]),
   ("proj-e4usa",        "Engineering for Us All", ["e4usa · NSF-funded"], "Project", None, ["logo-e4usa.png"]),
   ("proj-multimodal",   "Code Comprehension in CS1", ["Multimodal study · NSF-funded"], "Project", "wave", None),
@@ -98,7 +99,8 @@ def html(name, title, subs, tag, kind, logos):
         imgs = "".join(f'<img src="file://{OUT/l}" style="width:78%;max-height:80%;object-fit:contain">' for l in logos)
         plus = f'<span style="font:700 34px Inter;color:{ink}">+</span>' if len(logos) > 1 else ""
         if plus: imgs = imgs.replace('"><img', f'">{plus}<img', 1)
-        right = (f'<div style="position:absolute;right:40px;top:40px;bottom:40px;width:300px;background:#fff;border-radius:12px;'
+        m, bw, br = (40, 300, 12) if big else (27, 200, 8)   # small cards use the same box, scaled
+        right = (f'<div style="position:absolute;right:{m}px;top:{m}px;bottom:{m}px;width:{bw}px;background:#fff;border-radius:{br}px;'
                  f'display:flex;align-items:center;justify-content:center;gap:14px">{imgs}</div>')
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
