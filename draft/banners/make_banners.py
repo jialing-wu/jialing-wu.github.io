@@ -15,8 +15,8 @@ INK = "#22302C"
 # "Winter Cedar" (isekai-obsidian/obsidian/flat.css): one quiet family for every banner
 PAPER, PINE, PINE_MID, PINE_SOFT, TAPE = "#E1EAE6", "#2F5D50", "#8FAFA4", "#C9D9D2", "#F6E7B4"
 THEMES = {k: (PAPER, INK, PINE, PINE_MID, PINE_SOFT) for k in [
-  "teach-appam", "teach-otter", "teach-foundations", "teach-xrp", "teach-wind",
-  "res-thelab", "res-wiki", "res-talks", "res-osu", "proj-xrp", "proj-e4usa"]}
+  "teach-appam", "teach-otter", "teach-lpa", "teach-foundations", "teach-xrp", "teach-wind",
+  "res-thelab", "res-wiki", "res-talks", "res-osu", "proj-xrp", "proj-e4usa", "proj-multimodal"]}
 
 def motif(kind, w, h, A, A2, A3, bg):
     A4 = A3
@@ -30,6 +30,14 @@ def motif(kind, w, h, A, A2, A3, bg):
             out += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{A4}"/>'
             for dx, dy in [(-r*.4, -r*.2), (r*.3, -r*.35), (0, r*.35), (r*.4, r*.2)]:
                 out += f'<circle cx="{cx+dx}" cy="{cy+dy}" r="6" fill="{A}"/>'
+        return out
+    if kind == "profiles":   # latent profiles: one line per subgroup across indicators
+        xs = [x0+20+i*58 for i in range(4)]
+        out = ""
+        for ys, c, sw in [([60, 78, 52, 44], A, 6), ([120, 96, 132, 150], A2, 6), ([92, 140, 100, 84], A3, 6)]:
+            pts = " ".join(f"{x},{y}" for x, y in zip(xs, ys))
+            out += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>'
+            out += "".join(f'<circle cx="{x}" cy="{y}" r="7" fill="{c}"/>' for x, y in zip(xs, ys))
         return out
     if kind == "bars":
         hs = [60, 95, 130, 80, 150, 115]
@@ -58,6 +66,7 @@ def motif(kind, w, h, A, A2, A3, bg):
 BANNERS = [
   ("teach-appam",       "AI Peer Learning Lab", ["APPAM 2026", "Boston, MA"], "Workshop", "lab", None),
   ("teach-otter",       "Multilevel Modeling",  ["OTTER Workshop", "The Ohio State University"], "Workshop", "multilevel", None),
+  ("teach-lpa",         "Latent Profile Analysis", ["OTTER Workshop", "The Ohio State University"], "Workshop", "profiles", None),
   ("teach-foundations", "EED Foundations",      ["Graduate Course", "Engineering Education"], "Course", "bars", None),
   ("teach-xrp",         "XRP Robotics",         ["Curriculum Design", "e4usa + FIRST"], "Curriculum", "robot", None),
   ("teach-wind",        "Unit 2B: Wind",        ["Engineering is Creative", "e4usa + TeachEngineering"], "Curriculum", "wind", None),
@@ -67,6 +76,7 @@ BANNERS = [
   ("res-osu",           "OSU EED PhD",          ["Engineering Education", "PhD Program"], "Program", "steps", None),
   ("proj-xrp",          "Exploring Robotics Pathways", ["e4usa × FIRST · NSF-funded"], "Project", None, ["logo-xrp.png"]),
   ("proj-e4usa",        "Engineering for Us All", ["e4usa · NSF-funded"], "Project", None, ["logo-e4usa.png"]),
+  ("proj-multimodal",   "Code Comprehension in CS1", ["Multimodal study · NSF-funded"], "Project", "wave", None),
 ]
 
 def html(name, title, subs, tag, kind, logos):
