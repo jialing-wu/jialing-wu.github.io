@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media — Jialing Wu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261219">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Jialing Wu — Udon the Otter, a YouTube channel that reads and explains engineering education research.">
+<meta property="og:title" content="Media — Jialing Wu">
+<meta property="og:description" content="Jialing Wu — Udon the Otter, a YouTube channel that reads and explains engineering education research.">
+<meta property="og:image" content="https://jialing-wu.github.io/assets/images/photo.jpg">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<nav id="nav"><div class="nav-inner">
+  <a class="nav-brand" href="index.html">Jialing Wu</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Bio</a></li>
+    <li><a href="background.html">Background</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="teaching.html">Teaching</a></li>
+    <li><a href="media.html" class="active">Media</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="resources.html">Resources</a></li>
+  </ul>
+<button class="nav-toggle" aria-label="Menu" onclick="this.classList.toggle('open');this.previousElementSibling.classList.toggle('open')"><span></span></button></div></nav>
+
+<div class="pg-head"><h1>Media</h1><p>Short videos that read and explain engineering education research.</p></div>
+
+<section class="wrap" style="padding-bottom:64px">
+  <div class="media-channel">
+    <img class="media-avatar" src="assets/images/udon-avatar.png" alt="Udon the Otter">
+    <div>
+      <h3>Udon the Otter</h3>
+      <div class="teach-sem">YouTube · @UdonTheOtter</div>
+      <p>Udon is a small otter who reads engineering education research. <em>OTTER Reads</em> explains one recent paper in under five minutes. <em>OTTER Methods</em> walks through research methods with engineering education examples.</p>
+      <p class="media-note">Made with AI tools (Claude and Kokoro) and checked against the original papers.</p>
+      <div class="teach-links"><a href="https://www.youtube.com/@UdonTheOtter" target="_blank">YouTube Channel</a></div>
+    </div>
+  </div>
+
+  <div class="series-head"><span class="series-tag reads">OTTER Reads</span></div>
+  <p class="series-desc">One recent engineering education paper, explained in under five minutes. Papers are grouped by topic.</p>
+  <div class="media-grid">
+    <div class="media-ep">
+      <div class="media-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/GSS-zauQhEA?rel=0" title="How Engineering Students See Generative AI | Quince et al. (2026) | OTTER Reads" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="media-body">
+        <h3>How Engineering Students See Generative AI</h3>
+        <div class="media-meta">December 2026 · AI series · 4:35</div>
+        <p>A walk through Quince et al. (2026), a study of 48 engineering students at three universities and how they see generative AI.</p>
+        <div class="teach-links"><a href="https://youtu.be/GSS-zauQhEA" target="_blank">Watch on YouTube</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="series-head"><span class="series-tag methods">OTTER Methods</span></div>
+  <p class="series-desc">Research methods explained with engineering education examples, grouped by area.</p>
+  <div class="media-soon">Episodes coming soon.</div>
+</section>
+
+<footer>
+  <div class="foot-l">© 2026 Jialing Wu</div>
+  <div class="foot-r">
+    <a href="https://scholar.google.com/citations?user=1qK9_vUAAAAJ&hl=en&oi=ao" target="_blank">Scholar</a>
+    <a href="https://www.linkedin.com/in/jialingwueducation/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40));
+const b=document.querySelector('.btt');window.addEventListener('scroll',()=>{if(b)b.classList.toggle('show',window.scrollY>300)});
+</script>
+<button class="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+</body>
+</html>
