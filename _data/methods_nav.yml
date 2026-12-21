@@ -6,7 +6,7 @@
 - category: "__home__"
   items: []
 
-- category: "Design & sampling · 设计与抽样"
+- category: "Design & sampling<span class=\"sb-catz\">设计与抽样</span>"
   items:
     - num: "01"
       title: "<span class=\"sb-t\">Research design<span class=\"sb-zh\">研究设计基础</span></span>"
@@ -24,7 +24,7 @@
       title: "<span class=\"sb-t\">Systematic review & meta-analysis<span class=\"sb-zh\">系统综述与元分析</span></span>"
       url: "index.html#meta"
 
-- category: "Measurement & latent variables · 测量与潜变量"
+- category: "Measurement & latent variables<span class=\"sb-catz\">测量与潜变量</span>"
   items:
     - num: "06"
       title: "<span class=\"sb-t\">Reliability & validity (CTT)<span class=\"sb-zh\">信度与效度</span></span>"
@@ -42,7 +42,7 @@
       title: "<span class=\"sb-t\">Structural equation modeling<span class=\"sb-zh\">结构方程模型</span></span>"
       url: "index.html#sem"
 
-- category: "Regression family · 回归家族"
+- category: "Regression family<span class=\"sb-catz\">回归家族</span>"
   items:
     - num: "11"
       title: "<span class=\"sb-t\">Descriptive & inferential statistics<span class=\"sb-zh\">描述统计与推断</span></span>"
@@ -75,7 +75,7 @@
       title: "<span class=\"sb-t\">Bayesian statistics<span class=\"sb-zh\">贝叶斯统计</span></span>"
       url: "index.html#bayes"
 
-- category: "Causal inference · 因果推断"
+- category: "Causal inference<span class=\"sb-catz\">因果推断</span>"
   items:
     - num: "21"
       title: "<span class=\"sb-t\">Potential outcomes & causal graphs<span class=\"sb-zh\">因果推断基础</span></span>"
@@ -87,7 +87,7 @@
       title: "<span class=\"sb-t\">DiD / regression discontinuity / IV<span class=\"sb-zh\">双重差分 / 断点 / 工具变量</span></span>"
       url: "index.html#qe"
 
-- category: "Person-centered · 以人为中心"
+- category: "Person-centered<span class=\"sb-catz\">以人为中心</span>"
   items:
     - num: "◇"
       title: "<span class=\"sb-t\">QuantCrit (stance)<span class=\"sb-zh\">批判定量（立场）</span></span>"
@@ -111,7 +111,7 @@
       title: "<span class=\"sb-t\">Growth mixture models<span class=\"sb-zh\">增长混合模型</span></span>"
       url: "index.html#gmm"
 
-- category: "Social networks · 社会网络"
+- category: "Social networks<span class=\"sb-catz\">社会网络</span>"
   items:
     - num: "30"
       title: "<span class=\"sb-t\">Social network analysis<span class=\"sb-zh\">社会网络分析</span></span>"
@@ -120,13 +120,13 @@
       title: "<span class=\"sb-t\">Network models (ERGM / SAOM)<span class=\"sb-zh\">网络统计模型</span></span>"
       url: "index.html#ergm"
 
-- category: "Agent-based modeling · 主体建模"
+- category: "Agent-based modeling<span class=\"sb-catz\">主体建模</span>"
   items:
     - num: "32"
       title: "<span class=\"sb-t\">Agent-based modeling<span class=\"sb-zh\">主体建模</span></span>"
       url: "index.html#abm"
 
-- category: "Spatial analysis · 空间分析"
+- category: "Spatial analysis<span class=\"sb-catz\">空间分析</span>"
   items:
     - num: "33"
       title: "<span class=\"sb-t\">GIS & spatial analysis<span class=\"sb-zh\">地理信息与空间分析</span></span>"
@@ -135,7 +135,7 @@
       title: "<span class=\"sb-t\">Spatial regression & GWR<span class=\"sb-zh\">空间回归与地理加权</span></span>"
       url: "index.html#spreg"
 
-- category: "Text & machine learning · 文本与机器学习"
+- category: "Text & machine learning<span class=\"sb-catz\">文本与机器学习</span>"
   items:
     - num: "35"
       title: "<span class=\"sb-t\">Data wrangling in R / Python<span class=\"sb-zh\">R / Python 数据处理</span></span>"
@@ -153,7 +153,7 @@
       title: "<span class=\"sb-t\">Embeddings & LLM-based text analysis<span class=\"sb-zh\">词嵌入与大模型文本分析</span></span>"
       url: "index.html#emb"
 
-- category: "Qualitative & mixed · 质性与混合"
+- category: "Qualitative & mixed<span class=\"sb-catz\">质性与混合</span>"
   items:
     - num: "40"
       title: "<span class=\"sb-t\">Qualitative research design<span class=\"sb-zh\">质性研究设计</span></span>"

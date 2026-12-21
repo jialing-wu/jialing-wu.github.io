@@ -19,23 +19,23 @@ title: "Research Methods Notebook"
 </div>
 
 <h2>A map of methods <span class="zh-h">方法进阶图</span></h2>
-<p class="lmap-wip"><b>Work in progress</b> This map is being revised step by step: methods are still being added, moved and removed. <span lang="zh">这张图正在逐步修改：方法还会增加、调整和删减。</span></p>
-<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Learn next 后修</span><span><i class="k-dash"></i>Stance can be applied to 立场可用在</span></div>
+<p class="lmap-wip"><b>Work in progress</b> This map is being revised step by step: methods are still being added, moved and removed.<span lang="zh"><b>修改中</b> 这张图正在逐步修改：方法还会增加、调整和删减。</span></p>
+<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i><em>Learn first<small>先修</small></em></span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i><em>Learn next<small>后修</small></em></span><span><i class="k-dash"></i><em>Stance can be applied to<small>立场可以用在</small></em></span></div>
 
 <div class="lmap-grid">
   <div class="lmap-wrap"><svg id="lmap" role="img" aria-label="A learning map of research methods in five levels and ten branches, coloured by way of thinking, showing which methods to learn before others"></svg></div>
   <aside class="lmap-read" id="lmap-read" aria-live="polite"></aside>
 </div>
 <div class="lmap-appr">
-<p class="la-h"><b>Ways of thinking</b> <span>思路</span></p>
-<p>The row colours group the branches by what they treat as the unit of interest. 行的底色按「研究的单位是什么」把支线分组。</p>
+<p class="la-h"><b>Ways of thinking</b><span lang="zh">思路</span></p>
+<p>The row colours group the branches by what they treat as the unit of interest.<span lang="zh">行的底色按「研究的单位是什么」把支线分组。</span></p>
 <ul>
-<li><i class="sw ap-V"></i><b>Variable-centered 以变量为中心</b>: relations among variables, such as how belonging predicts persistence. 看变量之间的关系，比如归属感怎样预测坚持读下去。</li>
-<li><i class="sw ap-P"></i><b>Person-centered 以人为中心</b>: types of people who share a pattern. 看人的类型：哪些人有相同的模式。</li>
-<li><i class="sw ap-R"></i><b>Relation-centered 以关系为中心</b>: ties between people, such as who asks whom for help. 看人与人之间的关系，比如谁向谁求助。</li>
-<li><i class="sw ap-A"></i><b>Agent-based 基于主体</b>: individuals following simple rules, simulated to see what pattern emerges for the group. 让个体按简单规则行动，模拟看整体会出现什么。</li>
-<li><i class="sw ap-0"></i><b>Plain rows 无底色</b>: design, spatial, text and qualitative methods serve any of these. Inside a coloured row, foundations such as descriptive statistics, missing data and Bayesian estimation are also used everywhere. 设计、空间、文本和质性方法各种思路都会用到；有颜色的行里，描述统计、缺失数据、贝叶斯这类基础也是通用的。</li>
-<li><i class="sw st"></i><b>QuantCrit 批判定量</b> is a stance, not a method, and can be brought to any of these. 批判定量是立场，不是方法，可以和任何一种思路结合。</li>
+<li><i class="sw ap-V"></i><b>Variable-centered</b>: relations among variables, such as how belonging predicts persistence.<span lang="zh"><b>以变量为中心</b>：看变量之间的关系，比如归属感怎样预测坚持读下去。</span></li>
+<li><i class="sw ap-P"></i><b>Person-centered</b>: types of people who share a pattern.<span lang="zh"><b>以人为中心</b>：看人的类型，哪些人有相同的模式。</span></li>
+<li><i class="sw ap-R"></i><b>Relation-centered</b>: ties between people, such as who asks whom for help.<span lang="zh"><b>以关系为中心</b>：看人与人之间的关系，比如谁向谁求助。</span></li>
+<li><i class="sw ap-A"></i><b>Agent-based</b>: individuals following simple rules, simulated to see what pattern emerges for the group.<span lang="zh"><b>基于主体</b>：让个体按简单规则行动，模拟看整体会出现什么。</span></li>
+<li><i class="sw ap-0"></i><b>Plain rows</b>: design, spatial, text and qualitative methods serve any of these. Inside a coloured row, foundations such as descriptive statistics, missing data and Bayesian estimation are also used everywhere.<span lang="zh"><b>无底色的行</b>：设计、空间、文本和质性方法各种思路都会用到；有颜色的行里，描述统计、缺失数据、贝叶斯这类基础也是通用的。</span></li>
+<li><i class="sw st"></i><b>QuantCrit</b> is a stance, not a method, and can be brought to any of these.<span lang="zh"><b>批判定量</b>是立场，不是方法，可以和任何一种思路结合。</span></li>
 </ul>
 </div>
 
@@ -154,7 +154,7 @@ function draw(){
   LANES.forEach(function(l){
     var cells=[0,1,2,3,4].map(function(v){return N.filter(function(a){return a[1]===l[0]&&a[2]===v}).map(function(a){return a[0]})});
     var hs=cells.map(function(c){return c.reduce(function(t,id){return t+M[id].h+GY},0)-(c.length?GY:0)});
-    var h=Math.max(44,Math.max.apply(null,hs))+2*PAD;pos[l[0]]=[y,h];
+    var h=Math.max(LAPP[l[0]]?66:44,Math.max.apply(null,hs))+2*PAD;pos[l[0]]=[y,h];
     cells.forEach(function(c,v){var yy=y+(h-hs[v])/2;
       c.forEach(function(id){M[id].x=LW+v*CW+(CW-NW)/2;M[id].y=yy;yy+=M[id].h+GY})});
     y+=h+6;
@@ -162,10 +162,13 @@ function draw(){
   svg.setAttribute('viewBox','0 0 '+W+' '+(y+2));
   LV.forEach(function(l,i){s+='<text class="lvh" x="'+(LW+i*CW+CW/2)+'" y="18" text-anchor="middle">'+l+'</text><text class="lvs" x="'+(LW+i*CW+CW/2)+'" y="34" text-anchor="middle">'+LVZH[i]+'</text>'});
   LANES.forEach(function(l){var p=pos[l[0]];
-    var ap=LAPP[l[0]],ly=p[0]+p[1]/2-(ap?9:3);
+    var ap=LAPP[l[0]],ly=p[0]+p[1]/2-(ap?22:3);
     s+='<rect class="lanebg'+(ap?' ap-'+ap:'')+'" x="0" y="'+p[0]+'" width="'+W+'" height="'+p[1]+'" rx="8"/>';
-    s+='<text class="lane" x="12" y="'+ly+'">'+esc(l[1])+'</text><text class="lanez" x="12" y="'+(ly+17)+'">'+LANEZH[l[0]]+'</text>';
-    if(ap)s+='<text class="lapp lapp-'+ap+'" x="12" y="'+(ly+33)+'">'+APPN[ap][0]+' \u00b7 '+APPN[ap][1]+'</text>';
+    if(ap)s+='<rect class="lstrip ap-'+ap+'" x="0" y="'+(p[0]+10)+'" width="3" height="'+(p[1]-20)+'" rx="1.5"/>';
+    s+='<text class="lane" x="14" y="'+ly+'">'+esc(l[1])+'</text><text class="lanez" x="14" y="'+(ly+16)+'">'+LANEZH[l[0]]+'</text>';
+    if(ap){var ct=APPN[ap][0].toUpperCase();ctx.font='600 9px Inter, system-ui, sans-serif';var cw=Math.ceil(ctx.measureText(ct).width+ct.length*0.7+14);
+      s+='<rect class="lchip ap-'+ap+'" x="14" y="'+(ly+25)+'" width="'+cw+'" height="15" rx="7.5"/><text class="lchipt ap-'+ap+'" x="21" y="'+(ly+35.5)+'">'+ct+'</text>'+
+        '<text class="lappz" x="14" y="'+(ly+53)+'">'+APPN[ap][1]+'</text>';}
   });
   /* edges: leave the source to the right, turn once in the gap after it, run to the target's row */
   N.forEach(function(a){var t=M[a[0]];a[4].forEach(function(p){var f=M[p],sx=f.x+NW,sy=f.y+f.h/2,tx=t.x,ty=t.y+t.h/2,mx=sx+(CW-NW)/2;
@@ -186,7 +189,7 @@ function draw(){
 
 function walk(id,k,set){set=set||{};M[id][k].forEach(function(x){if(!set[x]){set[x]=1;walk(x,k,set)}});return set}
 var read=document.getElementById('lmap-read');
-function chips(ids,c){return ids.length?'<span class="lmap-chips">'+ids.map(function(i){return '<button class="'+c+'" data-go="'+i+'">'+esc(M[i].t)+'<small>'+esc(M[i].zh)+'</small></button>'}).join('')+'</span>':'<span class="none">none 无</span>'}
+function chips(ids,c){return ids.length?'<span class="lmap-chips">'+ids.map(function(i){return '<button class="'+c+'" data-go="'+i+'">'+esc(M[i].t)+'<small>'+esc(M[i].zh)+'</small></button>'}).join('')+'</span>':'<span class="none">None<small>无</small></span>'}
 function sidebar(id){[].forEach.call(document.querySelectorAll('.sidebar a.sb-link'),function(a){
   a.classList.toggle('active',(a.getAttribute('href')||'').split('#')[1]===id)})}
 function pick(id,quiet){
@@ -201,12 +204,12 @@ function pick(id,quiet){
     var po=!!D[t]&&(!!D[f]||f===id),pr=!!A[f]&&(!!A[t]||t===id);
     p.classList.toggle('post',po);p.classList.toggle('pre',pr&&!po);p.classList.toggle('dim',!pr&&!po)});
   read.innerHTML='<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
-    ((m.url||m.vid)?'<div class="go">'+(m.url?'<a href="'+m.url+'">Read the notes 阅读笔记 \u2192</a>':'')+(m.vid?'<a href="'+m.vid+'" target="_blank">Watch 看视频 \u2192</a>':'')+'</div>':'')+
+    ((m.url||m.vid)?'<div class="go">'+(m.url?'<a href="'+m.url+'">Read the notes \u2192<small>阅读笔记</small></a>':'')+(m.vid?'<a href="'+m.vid+'" target="_blank">Watch \u2192<small>看视频</small></a>':'')+'</div>':'')+
     '<p class="desc">'+esc(m.d)+'</p><p class="desc z">'+esc(m.dz)+'</p>'+
-    (m.st?'<h4>Can be applied to 可以用在</h4>'+chips(m.ap,'s')+'<p class="apn">Dashed lines: where the stance can be applied, not prerequisites. 虚线表示这个立场可以用在哪里，不是先修。</p>':
-    '<h4>Learn first 先修</h4>'+chips(m.pre,'p')+
-    '<h4>Learn next 后修</h4>'+chips(m.post,'q')+
-    (m.apBy.length?'<h4>Stance 可结合的立场</h4>'+chips(m.apBy,'s'):''));
+    (m.st?'<h4>Can be applied to<small>可以用在</small></h4>'+chips(m.ap,'s')+'<p class="apn">Dashed lines: where the stance can be applied, not prerequisites.<span>虚线表示这个立场可以用在哪里，不是先修。</span></p>':
+    '<h4>Learn first<small>先修</small></h4>'+chips(m.pre,'p')+
+    '<h4>Learn next<small>后修</small></h4>'+chips(m.post,'q')+
+    (m.apBy.length?'<h4>Stance<small>可结合的立场</small></h4>'+chips(m.apBy,'s'):''));
   sidebar(id);
   if(!quiet&&history.replaceState)history.replaceState(null,'','#'+id);
 }

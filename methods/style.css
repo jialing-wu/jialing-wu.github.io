@@ -731,16 +731,31 @@ body:has(.lmap-grid) .idx-header p,body:has(.lmap-grid) .lmap-note{max-width:min
 .lmap-wrap .n.app rect:not(.tg){stroke:#8A6A22;stroke-width:1.6;stroke-dasharray:4 3}
 .lmap-read .apn{font-family:var(--sans);font-size:12.5px;color:var(--ink-ghost);margin-top:6px}
 .lmap-chips button.s{border:1px dashed #8A6A22}
-/* ways of thinking: row colours */
-.lmap-wrap .lanebg.ap-V,.lmap-appr .sw.ap-V{fill:#E6EEF6;background:#E6EEF6}
-.lmap-wrap .lanebg.ap-P,.lmap-appr .sw.ap-P{fill:#F0E8F4;background:#F0E8F4}
-.lmap-wrap .lanebg.ap-R,.lmap-appr .sw.ap-R{fill:#E2F1EF;background:#E2F1EF}
-.lmap-wrap .lanebg.ap-A,.lmap-appr .sw.ap-A{fill:#F8EBDF;background:#F8EBDF}
+/* ways of thinking: near-neutral rows, slim edge and a filled chip (variant B; A and C kept in /mnt/project-files/channel-videos/methods-plan/palette/) */
+.lmap-wrap .lanebg.ap-V,.lmap-appr .sw.ap-V{fill:#EEF2F0;background:#EEF2F0}
+.lmap-wrap .lanebg.ap-P,.lmap-appr .sw.ap-P{fill:#F2F0EC;background:#F2F0EC}
+.lmap-wrap .lanebg.ap-R,.lmap-appr .sw.ap-R{fill:#EEF0F1;background:#EEF0F1}
+.lmap-wrap .lanebg.ap-A,.lmap-appr .sw.ap-A{fill:#F5EFEA;background:#F5EFEA}
+.lmap-wrap .lstrip.ap-V,.lmap-wrap .lchip.ap-V{fill:#2F5D50}.lmap-appr .sw.ap-V{border-left:3px solid #2F5D50}
+.lmap-wrap .lstrip.ap-P,.lmap-wrap .lchip.ap-P{fill:#22302C}.lmap-appr .sw.ap-P{border-left:3px solid #22302C}
+.lmap-wrap .lstrip.ap-R,.lmap-wrap .lchip.ap-R{fill:#7D8C88}.lmap-appr .sw.ap-R{border-left:3px solid #7D8C88}
+.lmap-wrap .lstrip.ap-A,.lmap-wrap .lchip.ap-A{fill:#E0592A}.lmap-appr .sw.ap-A{border-left:3px solid #E0592A}
+.lmap-wrap .lchipt{font:600 9px var(--sans);letter-spacing:.07em;fill:#fff}
+.lmap-wrap .lappz{font-family:'Noto Sans SC',var(--sans);font-size:10.5px;fill:var(--ink-faded)}
 .lmap-appr .sw.ap-0{background:var(--paper)}
-.lmap-wrap .lapp{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.02em}
-.lmap-wrap .lapp-V{fill:#3B6896}.lmap-wrap .lapp-P{fill:#7E4997}.lmap-wrap .lapp-R{fill:#22807C}.lmap-wrap .lapp-A{fill:#A85A22}
 .lmap-appr{max-width:min(100%,980px);margin:14px 0 6px;font-family:var(--sans);font-size:13.5px;line-height:1.6;color:var(--ink)}
 .lmap-appr p{margin:0 0 6px}.lmap-appr .la-h{font-size:15px}.lmap-appr .la-h span{color:var(--ink-faded)}
 .lmap-appr ul{list-style:none;margin:0;padding:0}.lmap-appr li{margin:0 0 6px;padding-left:26px;position:relative}
 .lmap-appr .sw{position:absolute;left:0;top:4px;width:16px;height:14px;border-radius:3px;outline:1px solid #D5DBD8}
 .lmap-appr .sw.st{background:none;outline:none;border:1.5px dashed #8A6A22}
+/* bilingual: one English line, one Chinese line */
+.lmap-wip span{display:block;margin-top:2px}.lmap-wip span b{margin-right:6px}
+.lmap-key{align-items:flex-start}.lmap-key span{display:inline-flex;align-items:flex-start}.lmap-key i{margin-top:3px}
+.lmap-key em{font-style:normal;line-height:1.35}.lmap-key em small{display:block;font-size:11.5px;color:var(--ink-ghost)}
+.lmap-key i.k-dash{margin-top:8px}
+.lmap-appr p span,.lmap-appr li span{display:block;color:var(--ink-faded)}
+.lmap-appr .la-h span{display:block;font-size:13px}
+.lmap-read h4 small,.lmap-read .go a small,.lmap-read .none small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-ghost)}
+.lmap-read .apn span{display:block}
+.sb-catz{display:block;text-transform:none;letter-spacing:.04em;font-size:11px;font-weight:500;margin-top:1px}
+body:has(.lmap-grid) h2 .zh-h{display:block;margin:4px 0 0}
