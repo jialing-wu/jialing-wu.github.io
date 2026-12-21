@@ -736,10 +736,10 @@ body:has(.lmap-grid) .idx-header p,body:has(.lmap-grid) .lmap-note{max-width:min
 .lmap-wrap .lanebg.ap-P,.lmap-appr .sw.ap-P{fill:#F2F0EC;background:#F2F0EC}
 .lmap-wrap .lanebg.ap-R,.lmap-appr .sw.ap-R{fill:#EEF0F1;background:#EEF0F1}
 .lmap-wrap .lanebg.ap-A,.lmap-appr .sw.ap-A{fill:#F5EFEA;background:#F5EFEA}
-.lmap-wrap .lstrip.ap-V,.lmap-wrap .lchip.ap-V{fill:#2F5D50}.lmap-appr .sw.ap-V{border-left:3px solid #2F5D50}
-.lmap-wrap .lstrip.ap-P,.lmap-wrap .lchip.ap-P{fill:#22302C}.lmap-appr .sw.ap-P{border-left:3px solid #22302C}
-.lmap-wrap .lstrip.ap-R,.lmap-wrap .lchip.ap-R{fill:#7D8C88}.lmap-appr .sw.ap-R{border-left:3px solid #7D8C88}
-.lmap-wrap .lstrip.ap-A,.lmap-wrap .lchip.ap-A{fill:#E0592A}.lmap-appr .sw.ap-A{border-left:3px solid #E0592A}
+.lmap-wrap .lchip.ap-V{fill:#2F5D50}.lmap-appr .sw.ap-V{border-left:3px solid #2F5D50}
+.lmap-wrap .lchip.ap-P{fill:#22302C}.lmap-appr .sw.ap-P{border-left:3px solid #22302C}
+.lmap-wrap .lchip.ap-R{fill:#7D8C88}.lmap-appr .sw.ap-R{border-left:3px solid #7D8C88}
+.lmap-wrap .lchip.ap-A{fill:#E0592A}.lmap-appr .sw.ap-A{border-left:3px solid #E0592A}
 .lmap-wrap .lchipt{font:600 9px var(--sans);letter-spacing:.07em;fill:#fff}
 .lmap-wrap .lappz{font-family:'Noto Sans SC',var(--sans);font-size:10.5px;fill:var(--ink-faded)}
 .lmap-appr .sw.ap-0{background:var(--paper)}

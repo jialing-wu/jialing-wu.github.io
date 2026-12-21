@@ -131,7 +131,7 @@ N.forEach(function(a){a[4].forEach(function(p){M[p].post.push(a[0])})});
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
 /* ---------- the map ---------- */
-var LW=168,CW=200,NW=168,GY=8,PAD=12,TOP=42,LH=15,svg=document.getElementById('lmap'),cur='lm';
+var LW=168,CW=200,NW=168,GY=8,PAD=12,TOP=42,LH=15,TB=34,svg=document.getElementById('lmap'),cur='lm';
 var ctx=document.createElement('canvas').getContext('2d');
 function wrap(t){ /* split the English name into lines that fit the box, never cut */
   ctx.font='600 12.5px Inter, system-ui, sans-serif';
@@ -154,21 +154,22 @@ function draw(){
   LANES.forEach(function(l){
     var cells=[0,1,2,3,4].map(function(v){return N.filter(function(a){return a[1]===l[0]&&a[2]===v}).map(function(a){return a[0]})});
     var hs=cells.map(function(c){return c.reduce(function(t,id){return t+M[id].h+GY},0)-(c.length?GY:0)});
-    var h=Math.max(LAPP[l[0]]?66:44,Math.max.apply(null,hs))+2*PAD;pos[l[0]]=[y,h];
-    cells.forEach(function(c,v){var yy=y+(h-hs[v])/2;
+    var tb=LAPP[l[0]]?TB:0,h=Math.max(44,Math.max.apply(null,hs))+2*PAD+tb;pos[l[0]]=[y,h];
+    cells.forEach(function(c,v){var yy=y+tb+(h-tb-hs[v])/2;
       c.forEach(function(id){M[id].x=LW+v*CW+(CW-NW)/2;M[id].y=yy;yy+=M[id].h+GY})});
     y+=h+6;
   });
   svg.setAttribute('viewBox','0 0 '+W+' '+(y+2));
   LV.forEach(function(l,i){s+='<text class="lvh" x="'+(LW+i*CW+CW/2)+'" y="18" text-anchor="middle">'+l+'</text><text class="lvs" x="'+(LW+i*CW+CW/2)+'" y="34" text-anchor="middle">'+LVZH[i]+'</text>'});
   LANES.forEach(function(l){var p=pos[l[0]];
-    var ap=LAPP[l[0]],ly=p[0]+p[1]/2-(ap?22:3);
+    var ap=LAPP[l[0]],ly=p[0]+p[1]/2-3;
     s+='<rect class="lanebg'+(ap?' ap-'+ap:'')+'" x="0" y="'+p[0]+'" width="'+W+'" height="'+p[1]+'" rx="8"/>';
-    if(ap)s+='<rect class="lstrip ap-'+ap+'" x="0" y="'+(p[0]+10)+'" width="3" height="'+(p[1]-20)+'" rx="1.5"/>';
     s+='<text class="lane" x="14" y="'+ly+'">'+esc(l[1])+'</text><text class="lanez" x="14" y="'+(ly+16)+'">'+LANEZH[l[0]]+'</text>';
+    /* way-of-thinking tag: top-right corner of the row, English chip over a Chinese line; placeTags() keeps it in view */
     if(ap){var ct=APPN[ap][0].toUpperCase();ctx.font='600 9px Inter, system-ui, sans-serif';var cw=Math.ceil(ctx.measureText(ct).width+ct.length*0.7+14);
-      s+='<rect class="lchip ap-'+ap+'" x="14" y="'+(ly+25)+'" width="'+cw+'" height="15" rx="7.5"/><text class="lchipt ap-'+ap+'" x="21" y="'+(ly+35.5)+'">'+ct+'</text>'+
-        '<text class="lappz" x="14" y="'+(ly+53)+'">'+APPN[ap][1]+'</text>';}
+      s+='<g class="lapg" data-w="'+cw+'" data-y="'+(p[0]+8)+'" transform="translate('+(W-10)+','+(p[0]+8)+')">'+
+        '<rect class="lchip ap-'+ap+'" x="'+(-cw)+'" y="0" width="'+cw+'" height="15" rx="7.5"/><text class="lchipt ap-'+ap+'" x="'+(-cw+7)+'" y="10.5">'+ct+'</text>'+
+        '<text class="lappz" x="0" y="28" text-anchor="end">'+APPN[ap][1]+'</text></g>';}
   });
   /* edges: leave the source to the right, turn once in the gap after it, run to the target's row */
   N.forEach(function(a){var t=M[a[0]];a[4].forEach(function(p){var f=M[p],sx=f.x+NW,sy=f.y+f.h/2,tx=t.x,ty=t.y+t.h/2,mx=sx+(CW-NW)/2;
@@ -184,7 +185,7 @@ function draw(){
     txt+='<text class="z" x="10" y="'+(18+o+m.lines.length*LH+3)+'">'+esc(m.zh)+'</text>';
     n+='<g class="n'+(m.url?' w':'')+(m.st?' stance':'')+'" id="node-'+m.id+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+esc(m.t+' '+m.zh)+'" transform="translate('+m.x+','+m.y+')"><title>'+esc(m.t+' / '+m.zh)+'</title><rect width="'+NW+'" height="'+m.h+'" rx="6"/>'+txt+'</g>'});
   svg.innerHTML=s+'<g>'+e+'</g>'+n;
-  pick(cur,true);
+  pick(cur,true);placeTags();
 }
 
 function walk(id,k,set){set=set||{};M[id][k].forEach(function(x){if(!set[x]){set[x]=1;walk(x,k,set)}});return set}
@@ -221,6 +222,16 @@ function fromHash(scroll){var id=decodeURIComponent(location.hash.slice(1));
   if(M[id]){pick(id,true);if(scroll){var g=document.getElementById('node-'+id);
     document.querySelector('.lmap-grid').scrollIntoView({behavior:'smooth',block:'start'});
     if(g&&g.scrollIntoView)setTimeout(function(){g.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})},300)}}}
+/* keep each row's tag in the top-right corner of the part of the map that is in view; snap it into a column so it never sits on a connecting line */
+function placeTags(){var wrap=svg.parentNode,r=wrap&&svg.getBoundingClientRect?svg.getBoundingClientRect():null;if(!r||!r.width)return;
+  var wr=wrap.getBoundingClientRect(),sc=r.width/(LW+5*CW),vis=(Math.min(r.right,wr.right)-r.left)/sc;
+  [].forEach.call(svg.querySelectorAll('.lapg'),function(g){var w=+g.dataset.w,R=Math.min(LW+5*CW-10,vis-10);
+    var c=Math.min(4,Math.floor((R-LW)/CW));
+    while(c>=0){var lo=LW+c*CW+(CW-NW)/2,hi=lo+NW;if(R>hi)R=hi;if(R-w>=lo)break;c--;R=LW+c*CW+(CW-NW)/2+NW}
+    if(c<0)R=LW+(CW-NW)/2+NW;
+    g.setAttribute('transform','translate('+R+','+g.dataset.y+')')})}
+if(svg.parentNode)svg.parentNode.addEventListener('scroll',placeTags,{passive:true});
+window.addEventListener('resize',placeTags);
 window.addEventListener('hashchange',function(){fromHash(true)});
 if(M[location.hash.slice(1)])cur=location.hash.slice(1);
 draw();fromHash(!!M[location.hash.slice(1)]);
