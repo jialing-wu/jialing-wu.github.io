@@ -23,9 +23,9 @@
     <li><a href="background.html">Background</a></li>
     <li><a href="publications.html">Publications</a></li>
     <li><a href="teaching.html">Teaching</a></li>
-    <li><a href="media.html" class="active">Media &amp; Other Resources</a></li>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="methods/index.html">Methods Notebook</a></li>
+    <li><a href="media.html" class="active">Media &amp; Other Resources</a></li>
   </ul>
 <button class="nav-toggle" aria-label="Menu" onclick="this.classList.toggle('open');this.previousElementSibling.classList.toggle('open')"><span></span></button></div></nav>
 
@@ -33,36 +33,16 @@
 
 <section class="wrap" style="padding-bottom:64px">
   <div class="section-label" id="media">Media</div>
-  <div class="media-channel">
-    <img class="media-avatar" src="assets/images/udon-avatar.png" alt="Udon the Otter">
-    <div>
-      <h3>Udon the Otter</h3>
-      <div class="teach-sem">YouTube · @UdonTheOtter</div>
-      <p>Udon is a small otter who reads engineering education research. <em>OTTER Reads</em> explains one recent paper in under five minutes. <em>OTTER Methods</em> walks through research methods with engineering education examples.</p>
-      <p class="media-note">Made with AI tools (Claude and Kokoro) and checked against the original papers.</p>
-      <div class="teach-links"><a href="https://www.youtube.com/@UdonTheOtter" target="_blank">YouTube Channel</a></div>
-    </div>
-  </div>
+  <a href="https://www.youtube.com/@UdonTheOtter" class="res-card" target="_blank"><div class="res-thumb udon-thumb"><img src="assets/images/udon-avatar.png" alt="Udon the Otter"></div><div class="res-body"><h3>Udon the Otter</h3><p>A YouTube channel where Udon, a small otter, reads engineering education research. <em>OTTER Reads</em> explains one recent paper in under five minutes; <em>OTTER Methods</em> walks through research methods. Made with AI tools (Claude and Kokoro) and checked against the original papers.</p></div></a>
 
-  <div class="series-head"><span class="series-tag reads">OTTER Reads</span></div>
-  <p class="series-desc">One recent engineering education paper, explained in under five minutes. Papers are grouped by topic.</p>
-  <div class="media-grid">
-    <div class="media-ep">
-      <div class="media-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/GSS-zauQhEA?rel=0" title="How Engineering Students See Generative AI | Quince et al. (2026) | OTTER Reads" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <div class="media-body">
-        <h3>How Engineering Students See Generative AI</h3>
-        <div class="media-meta">December 2026 · AI series · 4:35</div>
-        <p>A walk through Quince et al. (2026), a study of 48 engineering students at three universities and how they see generative AI.</p>
-        <div class="teach-links"><a href="https://youtu.be/GSS-zauQhEA" target="_blank">Watch on YouTube</a></div>
-      </div>
-    </div>
+  <!-- Latest videos: the three newest public Udon the Otter videos, newest first.
+       To add a new one: copy a vid-card, put it first, set the video id (in the link and the thumbnail),
+       title, paper and length, then delete the last card so three remain. -->
+  <div class="vid-grid" id="latest-videos">
+    <a href="https://youtu.be/cXuHn4QtLlw" class="vid-card" target="_blank"><img class="vid-thumb" src="https://i.ytimg.com/vi/cXuHn4QtLlw/hqdefault.jpg" alt="Can ChatGPT Replace Real Interviews?" loading="lazy"><div class="vid-body"><span class="series-tag reads">OTTER Reads</span><h3>Can ChatGPT Replace Real Interviews?</h3><div class="media-meta">Sanders et al. (2026) · 5:01</div></div></a>
+    <a href="https://youtu.be/azUhl_0QPMY" class="vid-card" target="_blank"><img class="vid-thumb" src="https://i.ytimg.com/vi/azUhl_0QPMY/hqdefault.jpg" alt="Prompting ChatGPT and Engineering Grades" loading="lazy"><div class="vid-body"><span class="series-tag reads">OTTER Reads</span><h3>Prompting ChatGPT and Engineering Grades</h3><div class="media-meta">Isaza Dominguez et al. (2026) · 5:00</div></div></a>
+    <a href="https://youtu.be/GSS-zauQhEA" class="vid-card" target="_blank"><img class="vid-thumb" src="https://i.ytimg.com/vi/GSS-zauQhEA/hqdefault.jpg" alt="How Engineering Students See Generative AI" loading="lazy"><div class="vid-body"><span class="series-tag reads">OTTER Reads</span><h3>How Engineering Students See Generative AI</h3><div class="media-meta">Quince et al. (2026) · 4:35</div></div></a>
   </div>
-
-  <div class="series-head"><span class="series-tag methods">OTTER Methods</span></div>
-  <p class="series-desc">Research methods explained with engineering education examples, grouped by area.</p>
-  <div class="media-soon">Episodes coming soon.</div>
 
   <div class="section-label" id="resources" style="margin-top:64px">Other Resources</div>
   <div class="res-grid">
