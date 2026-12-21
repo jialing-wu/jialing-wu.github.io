@@ -721,3 +721,24 @@ body:has(.lmap-grid) .idx-header p,body:has(.lmap-grid) .lmap-note{max-width:min
 .lmap-wip{max-width:min(100%,980px);margin:6px 0 12px;padding:9px 14px;background:#FBF1CF;border-left:4px solid #D9A520;border-radius:4px;font-family:var(--sans);font-size:14px;line-height:1.6;color:var(--ink)}
 .lmap-wip b{color:#7A5A00;margin-right:6px}
 .lmap-wip span{display:block;color:var(--ink-faded)}
+/* stance node and approach layer */
+.lmap-wrap .n.stance rect:not(.tg){stroke-dasharray:4 3;stroke:#8A6A22;stroke-width:1.3}
+.lmap-wrap .n .stl{font:700 9.5px var(--sans);letter-spacing:.08em;fill:#8A6A22}
+.lmap-wrap .e.ap{stroke:#8A6A22;stroke-dasharray:5 4;opacity:.55;stroke-width:1.4}
+.lmap-wrap .e.ap.lite{opacity:.3}
+.lmap-wrap .e.ap.on{opacity:1;stroke-width:2}
+.lmap-wrap .e.ap.dim{opacity:.12}
+.lmap-wrap .n.app rect:not(.tg){stroke:#8A6A22;stroke-width:1.6;stroke-dasharray:4 3}
+.lmap-wrap .n rect.tg{stroke:none}
+.lmap-wrap .n rect.tg-V,.lmap-key .k-V{fill:#4C7DB0;background:#4C7DB0}
+.lmap-wrap .n rect.tg-P,.lmap-key .k-P{fill:#9A62B3;background:#9A62B3}
+.lmap-wrap .n rect.tg-R,.lmap-key .k-R{fill:#2F9E9A;background:#2F9E9A}
+.lmap-wrap .n rect.tg-A,.lmap-key .k-A{fill:#D07A3A;background:#D07A3A}
+.lmap-wrap .n.sel rect.tg{fill:#fff;opacity:.85}
+.lmap-key i.k-V,.lmap-key i.k-P,.lmap-key i.k-R,.lmap-key i.k-A{width:5px;height:14px;border-radius:2px}
+.lmap-key i.k-dash{width:22px;height:0;border-top:2px dashed #8A6A22;border-radius:0;vertical-align:3px}
+.lmap-appr{margin-top:8px}.lmap-appr b{font-weight:600;color:var(--ink)}
+.lmap-appr .k-note{flex-basis:100%;color:var(--ink-ghost)}
+.lmap-read .appr{font-family:var(--sans);font-size:13px;color:var(--ink-faded);margin:4px 0 8px}
+.lmap-read .apn{font-family:var(--sans);font-size:12.5px;color:var(--ink-ghost);margin-top:6px}
+.lmap-chips button.s{border:1px dashed #8A6A22}
