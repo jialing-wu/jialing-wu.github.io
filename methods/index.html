@@ -179,7 +179,7 @@ function draw(){
     var pts=Math.abs(sy-ty)<1?[[sx,sy],[tx,ty]]:[[sx,sy],[mx,sy],[mx,ty],[tx,ty]];
     e+='<path class="e ap'+(f.main.indexOf(id)<0?' lite':'')+'" data-f="'+f.id+'" data-t="'+id+'" d="'+corner(pts)+'"/>'})});
   N.forEach(function(a){var m=M[a[0]],txt='',o=m.st?LH-2:0;
-    if(m.st)txt+='<text class="stl" x="10" y="15">STANCE · 立场</text>';
+    if(m.st)txt+='<text class="stl" x="10" y="15">STANCE</text>';
     m.lines.forEach(function(ln,i){txt+='<text class="a" x="10" y="'+(18+o+i*LH)+'">'+esc(ln)+'</text>'});
     txt+='<text class="z" x="10" y="'+(18+o+m.lines.length*LH+3)+'">'+esc(m.zh)+'</text>';
     n+='<g class="n'+(m.url?' w':'')+(m.st?' stance':'')+'" id="node-'+m.id+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+esc(m.t+' '+m.zh)+'" transform="translate('+m.x+','+m.y+')"><title>'+esc(m.t+' / '+m.zh)+'</title><rect width="'+NW+'" height="'+m.h+'" rx="6"/>'+txt+'</g>'});
