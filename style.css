@@ -253,8 +253,9 @@ footer{padding:24px var(--pad) 32px;max-width:var(--shell);margin:0 auto;display
 .section-label[id]{scroll-margin-top:calc(var(--navh) + 24px)}
 
 /* MEDIA & OTHER RESOURCES — compact Udon card + latest videos row */
-.udon-thumb{background:#10284A;display:flex;align-items:center;justify-content:center}
-.udon-thumb img{height:78%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.res-card.udon-card{grid-template-columns:88px 1fr;align-items:center}
+.udon-logo{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block}
+@media(max-width:900px){.res-card.udon-card{grid-template-columns:64px 1fr}.udon-logo{width:64px;height:64px}}
 .vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .vid-card{background:var(--card);border-radius:14px;padding:12px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:background .15s}
 .vid-card:hover{background:#FBFBFA}
