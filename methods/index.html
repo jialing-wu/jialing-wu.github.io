@@ -13,17 +13,14 @@ title: "Research Methods Notebook"
   <p class="author-line">Jialing Wu &nbsp;·&nbsp; <span class="author-title">Ph.D. Student, The Ohio State University &nbsp;·&nbsp; Feb 2026</span></p>
 </div>
 
-<p class="plate-note">The chart below is that map. A line means <em>learn the method it comes from first</em>; the order follows the way the ICPSR Summer Program sequences its curriculum. Filled stars are written up, open ones are being drafted.</p>
+<h2>A map of methods <span class="zh-h">方法进阶图</span></h2>
+<p class="lmap-note">Read it left to right, from foundations to specialized methods, across eight branches. Linear regression sits near the root: most of what follows builds on it. Select a method to see what to learn first and what it opens up. Dark green boxes are written up and link to their notes.</p>
+<p class="lmap-note zh">从左往右读：从地基到高阶，共八条支线。线性回归在根部，后面大多数方法都建立在它上面。点一个方法，看它的先修和学完能去哪里。深绿色的方法已有笔记，可点开阅读。</p>
+<div class="lmap-key"><span><i style="background:#2F5D50"></i>Written up 已有笔记</span><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Opens up 后续</span></div>
 
-<div class="plate" id="plate" hidden>
-  <svg id="sky" viewBox="0 0 1000 720" role="img" aria-label="A chart of research methods and the order in which to learn them"></svg>
-  <div class="readout" id="readout"><span class="idle">Hover a star</span></div>
-  <div class="plate-legend">
-    <span><svg viewBox="-8 -8 16 16"><path d="M0,-7 L1.4,-2.2 L3.6,-3.6 L2.2,-1.4 L7,0 L2.2,1.4 L3.6,3.6 L1.4,2.2 L0,7 L-1.4,2.2 L-3.6,3.6 L-2.2,1.4 L-7,0 L-2.2,-1.4 L-3.6,-3.6 L-1.4,-2.2 Z" fill="#14120E"/></svg> Written</span>
-    <span><svg viewBox="-8 -8 16 16"><circle r="4" fill="#F7F4EE" stroke="rgba(20,18,14,.62)" stroke-width="1.1"/></svg> Drafting</span>
-    <span><svg viewBox="-8 -8 16 16"><circle r="2.4" fill="rgba(20,18,14,.3)"/></svg> Planned</span>
-    <span><svg viewBox="-8 -8 16 16"><line x1="-7" y1="0" x2="7" y2="0" stroke="rgba(20,18,14,.4)"/></svg> Learn first</span>
-  </div>
+<div class="lmap-grid">
+  <div class="lmap-wrap"><svg id="lmap" role="img" aria-label="A learning map of research methods in five levels and eight branches, showing which methods to learn before others"></svg></div>
+  <aside class="lmap-read" id="lmap-read" aria-live="polite"></aside>
 </div>
 
 <div class="mindex">
@@ -33,6 +30,10 @@ title: "Research Methods Notebook"
 
 <div class="news-block">
   <div class="news-label">News</div>
+  <div class="news-item">
+    <span class="news-date">Dec 21, 2026</span>
+    <span>New learning map of 38 methods; the notebook is open again.</span>
+  </div>
   <div class="news-item">
     <span class="news-date">Feb 24, 2026</span>
     <span>Updated Network Analysis and Latent Profile Analysis courses.</span>
@@ -59,190 +60,117 @@ title: "Research Methods Notebook"
 </div>
 
 <script>
-/* The chart and the index above are drawn from the same table. Coordinates are
-   fixed by hand: a map worth learning has to be in the same place twice.
-   Every line answers one question — what does ICPSR say you need first?
-     Regression prepares you for structural equations, MLE, Bayesian and machine
-     learning; multilevel assumes OLS; SEM wants a strong regression background
-     plus matrix algebra; scaling wants you comfortable with multiple regression;
-     Bayesian assumes a working knowledge of OLS and MLE. */
-
-/* The chart and the index are drawn from the same table. Coordinates are
-   fixed by hand: a map worth learning has to be in the same place twice. */
-var CONSTELLATIONS = [
-  {id:'found', name:'Foundations'},
-  {id:'reg',   name:'Regression & Inference'},
-  {id:'crit',  name:'Critical Quantitative'},
-  {id:'lat',   name:'Latent Variables'},
-  {id:'spa',   name:'Spatial'},
-  {id:'css',   name:'Computational Social Science'}
+{
+/* One table draws the map, the reading strip and the index.
+   Columns are levels (what you need before), rows are branches.
+   url = written notes; video = a video for the method, when there is one. */
+var LV=['Foundations','Entry','Core','Advanced','Specialized'];
+var LANES=[['design','Design & sampling'],['meas','Measurement'],['reg','Regression family'],['lat','Latent variables'],['cau','Causal inference'],['txt','Text & machine learning'],['net','Networks & space'],['qual','Qualitative & mixed']];
+// id, lane, level, name, prerequisites, one line, engineering-education example, ICPSR course, url, video
+var N=[
+['design','design',0,'Research design',[],'Start from the research question, pick a method that can answer it, and know what threatens the conclusion.','Survey, experiment or interviews: each gives a different kind of answer to "does project-based learning help?"','','',''],
+['survey','design',1,'Survey design',['design'],'How to write items, choose scales and reduce response bias.','A questionnaire on first-year engineering students\u2019 sense of belonging.','','',''],
+['sampling','design',1,'Sampling',['design','stats'],'Where the sample comes from, whom it represents, weights and nonresponse.','Can results from students who chose to answer generalize to all engineering majors?','','',''],
+['exp','design',1,'Experimental & quasi-experimental design',['design','stats'],'Random assignment, and the designs to use when you cannot randomize.','Comparing a section taught with a new pedagogy to one taught the usual way.','','',''],
+['quantcrit','design',2,'QuantCrit',['design','lm'],'Questions the assumptions behind data and categories: how race or gender is coded, and who the comparison group is.','"Women report lower self-efficacy": compared with whom, and where does the gap come from?','Race, Ethnicity, and Quantitative Methodology I / II','',''],
+['stats','reg',0,'Descriptive & inferential statistics',[],'Means, variance, sampling distributions, tests, confidence intervals and effect sizes.','Is the difference in average homework scores between two majors more than chance?','Statistics and Data Analysis I / II','',''],
+['lm','reg',1,'Linear regression',['stats'],'Predict a continuous outcome from several variables and see each one\u2019s role while holding the others constant.','Predicting first-semester GPA from math placement scores and high-school background.','Regression Analysis','',''],
+['glm','reg',2,'Generalized linear models',['lm'],'Regression for yes/no, ordered or count outcomes, built on maximum likelihood.','Whether a student is still in engineering in year two.','MLE I: Generalized Linear Models; Categorical Data Analysis','',''],
+['inter','reg',2,'Interaction & moderation',['lm'],'When the effect of one variable depends on another.','Does mentoring help first-generation students more?','Regression Analysis','',''],
+['med','reg',2,'Mediation',['lm'],'How much of X\u2019s effect on Y passes through M.','Project-based learning raises self-efficacy, which raises persistence.','','',''],
+['mlm','reg',2,'Multilevel models',['lm'],'For nested data: estimate individual-level and group-level effects together.','Students nested in classrooms, classrooms nested in schools.','Multilevel Models I / II','',''],
+['long','reg',3,'Longitudinal & growth models',['mlm'],'Repeated measures on the same people: shape and rate of change.','How engineering identity changes from first to fourth year.','Panel Data and Longitudinal Analysis','',''],
+['surv','reg',3,'Event history / survival analysis',['glm'],'Not only whether something happens, but when.','In which semester students leave the engineering major.','','',''],
+['bayes','reg',3,'Bayesian statistics',['glm'],'Prior knowledge plus data gives a distribution for each parameter; helpful with small samples.','A 40-student program borrowing strength from earlier studies.','Bayesian Modeling for the Social Sciences I / II','',''],
+['relval','meas',2,'Reliability & validity (CTT)',['survey','stats'],'Classical test theory: how consistent scores are, and whether they measure what they claim to.','Reliability and validity evidence for an engineering identity scale.','Measurement, Scaling, and Dimensional Analysis','',''],
+['fa','meas',3,'Factor analysis (EFA / CFA)',['relval','lm'],'Find the dimensions behind a set of items (EFA), then test that structure (CFA).','How many dimensions an engineering self-efficacy scale really has.','Measurement, Scaling, and Dimensional Analysis','',''],
+['irt','meas',3,'Item response theory',['relval','glm'],'Places person ability and item difficulty on one scale, item by item.','Which items on a mechanics concept inventory are too hard or do not discriminate.','','',''],
+['inv','meas',4,'Measurement invariance / DIF',['fa','irt'],'Whether a scale measures the same thing across groups.','Does a belonging scale work the same for women and men, international and domestic students?','','',''],
+['lpa','lat',2,'Latent profile / latent class analysis',['stats'],'Person-centered: find groups of people who share a pattern across several indicators.','Student profiles based on motivation and self-efficacy together.','','/methods/lpa.html',''],
+['sem','lat',4,'Structural equation modeling',['fa','med'],'Measurement models and paths between latent variables, estimated in one model.','Classroom climate, self-efficacy and persistence, all as latent variables.','Structural Equation Models with Latent Variables','',''],
+['lta','lat',4,'Latent transition / growth mixture',['lpa','long'],'How people move between profiles over time, or which distinct trajectories exist.','Where the "undecided" first-year profile ends up by third year.','','',''],
+['dag','cau',2,'Potential outcomes & causal graphs',['lm','exp'],'The counterfactual framework and DAGs: when an association can be read as causal.','Confounders between joining a summer bridge program and graduating.','Causal Inference for the Social Sciences I','',''],
+['psm','cau',3,'Matching & propensity scores',['dag','glm'],'Compare people with similar backgrounds when you cannot randomize.','Tutoring participants versus matched non-participants.','Causal Inference for the Social Sciences I / II','',''],
+['qe','cau',3,'DiD / regression discontinuity / IV',['dag','lm'],'Use policy timing, cutoffs or natural experiments to estimate causal effects.','Schools before and after adopting a new intro course, against schools that did not.','Causal Inference for the Social Sciences II','',''],
+['code','txt',0,'Data wrangling in R / Python',[],'Reading, cleaning and plotting data: the entry point to computational methods.','Turning a learning-platform export into an analysis-ready long table.','Introduction to R; Introduction to Python','',''],
+['text','txt',1,'Text as data basics',['code'],'Tokens, word counts, TF-IDF and dictionaries: turning words into data.','The most frequent words in students\u2019 reflection journals.','Data Science and Text Analysis','',''],
+['topic','txt',2,'Topic models',['text','stats'],'Let themes emerge from many documents, with each document\u2019s mix of themes.','How research topics in engineering education abstracts shift over a decade.','Data Science and Text Analysis','',''],
+['ml','txt',2,'Machine learning',['lm','code'],'Prediction-first methods: trees, random forests, cross-validation, clustering.','Flagging students at risk of failing from learning-platform data.','Machine Learning: Applications in Social Science Research','',''],
+['emb','txt',3,'Embeddings & LLM-based text analysis',['topic','ml'],'Represent meaning as vectors, or use large language models to code and classify text.','A first pass at coding thousands of course evaluations, checked by people.','Data Science and Text Analysis','',''],
+['sna','net',1,'Social network analysis',['code','stats'],'The structure of relationships: centrality, communities, brokerage.','Who works with whom in student design teams.','Network Analysis I','/methods/sample-network-intro.html',''],
+['gis','net',1,'GIS & spatial analysis',['code','stats'],'Put data on a map; look at spatial patterns and autocorrelation.','Which counties have no high-school engineering courses.','MLE II: Modeling Space and Time','',''],
+['ergm','net',3,'Network models (ERGM / SAOM)',['sna','glm'],'Test why ties form: homophily, reciprocity and more.','Do students prefer teammates of the same gender?','Network Analysis II','/methods/ergm-derivation.html',''],
+['spreg','net',3,'Spatial regression & GWR',['gis','lm','ml'],'Whether relationships between variables differ from place to place.','Do the drivers of offering engineering courses differ between urban and rural areas?','MLE II: Modeling Space and Time','',''],
+['abm','net',3,'Agent-based modeling',['code'],'Simulate simple rules for individuals and watch group patterns emerge.','How peer influence spreads choices of major.','','',''],
+['qualdesign','qual',1,'Qualitative research design',['design'],'Designing interview, observation and case studies; stating your positionality.','Interviews with twelve women about choosing engineering.','','',''],
+['thematic','qual',2,'Thematic analysis & coding',['qualdesign'],'Code interview text and build themes from it.','The sources of belonging that students describe.','','',''],
+['discourse','qual',3,'Discourse analysis',['thematic'],'How language builds identities and power relations.','How syllabi describe who an engineer is.','','',''],
+['mixed','qual',3,'Mixed methods',['thematic','lm'],'Combine quantitative and qualitative strands in a planned design.','A survey finds low-belonging groups; interviews then ask why.','','','']
 ];
+var ZH={"design":["研究设计基础","从研究问题出发选方法，知道哪些因素会威胁结论的可信度。","同一个问题「项目式课程有没有用」，用调查、实验还是访谈，答案的分量不同。"],"survey":["问卷设计","题目怎么写、量表怎么选、怎么减少作答偏差。","设计一份测工科新生归属感的问卷。"],"sampling":["抽样","样本怎么来、能代表谁，以及权重和缺失。","只调查愿意回问卷的学生，结论能推到全体工科生吗？"],"exp":["实验与准实验设计","随机分组和没法随机时的替代设计。","两个班一个用新教法、一个不用，怎样比较才公平。"],"quantcrit":["批判定量","追问数据和分类本身的假设，比如种族、性别变量怎么编码、和谁比较。","「女生的工程自我效能低」——基准组是谁，差距从哪来。"],"stats":["描述统计与推断","均值、方差、抽样分布、假设检验、置信区间和效应量。","比较两个专业学生的平均作业分，差异是不是偶然。"],"lm":["线性回归","用几个变量预测一个连续结果，并在控制其他变量时看每个变量的作用。","用数学分班成绩和高中背景预测工科新生第一学期 GPA。"],"glm":["广义线性模型","结果是是/否、等级或次数时的回归，背后是最大似然。","预测学生第二年是否留在工程专业（是/否）。"],"inter":["交互与调节","一个变量的作用随另一个变量而变。","导师指导对成绩的帮助，在第一代大学生中是否更大。"],"med":["中介分析","X 通过 M 影响 Y 的路径有多大。","项目式学习先提升自我效能，再提升专业坚持。"],"mlm":["多层模型","数据有嵌套结构时，同时估计个体层和群体层的作用。","学生嵌套在班级里，班级嵌套在学校里。"],"long":["纵向与增长模型","同一批人测多次，看变化的轨迹和速度。","工程认同从大一到大四怎么变。"],"surv":["事件史 / 生存分析","不只问「会不会发生」，还问「什么时候发生」。","学生在第几个学期离开工程专业。"],"bayes":["贝叶斯统计","把已有知识写成先验，得到参数的概率分布；小样本时尤其有用。","一个只有 40 人的工程项目，怎样借用以往研究的信息。"],"relval":["信度与效度","经典测验理论：分数有多稳定、测的是不是想测的东西。","一份工程认同量表的 α 系数和效度证据。"],"fa":["因子分析 EFA / CFA","从一堆题目里找出背后的几个维度（EFA），再检验这个结构是否成立（CFA）。","工程自我效能量表到底有几个维度。"],"irt":["项目反应理论","把能力和题目难度放在同一把尺子上，每道题单独评估。","一份力学概念测验里哪些题太难、区分度太低。"],"inv":["测量不变性 / DIF","同一份量表在不同群体里是不是在测同一个东西。","归属感量表对男女生、国际生和本地生是否等价。"],"lpa":["潜在剖面 / 潜在类别分析","以人为中心：从多个指标里找出几类「同一种样子」的人。","按动机和自我效能把学生分成几种类型。"],"sem":["结构方程模型","把测量模型（潜变量）和变量之间的路径放在一个模型里估计。","课堂氛围 → 自我效能 → 专业坚持，三者都是潜变量。"],"lta":["潜在转变 / 增长混合","人群类型随时间怎么转换，或者有几类不同的变化轨迹。","大一的「犹豫型」学生到大三变成了哪一类。"],"dag":["因果推断基础","反事实框架和因果图：什么时候相关能当因果看。","参加暑期桥梁项目和毕业率之间，混杂因素有哪些。"],"psm":["匹配与倾向分数","没法随机时，找背景相近的人来比较。","参加和没参加辅导项目的学生，按背景配对后再比。"],"qe":["双重差分 / 断点 / 工具变量","利用政策时间点、录取分数线等自然条件估计因果效应。","学校改用新的入门课程前后，和没改的学校相比。"],"code":["R / Python 数据处理","读数据、清理、画图，是计算方法的门槛。","把课程平台导出的表整理成分析用的长格式。"],"text":["文本分析入门","分词、词频、TF-IDF、词典法：把文字变成可以算的数据。","统计学生反思日志里最常出现的词。"],"topic":["主题模型","从大量文本里自动归纳出几个主题，以及每篇文本的主题比例。","十年工程教育期刊摘要的研究主题怎么变。"],"ml":["机器学习","以预测为目标：决策树、随机森林、交叉验证，以及聚类等无监督方法。","用学习平台数据预测哪些学生可能挂科。"],"emb":["词嵌入与大模型文本分析","用向量表示词义，或用大模型给文本编码、分类。","用大模型给几千条课程评价做初步编码，再人工核对。"],"sna":["社会网络分析","研究人与人之间的关系结构：中心性、社群、结构洞。","学生团队项目里谁和谁合作、谁处在中心。"],"gis":["地理信息与空间分析","把数据放到地图上，看空间分布和空间自相关。","哪些县的高中没有工程类课程。"],"ergm":["网络统计模型","检验网络关系为什么会形成，比如同质性、互惠。","学生是不是更倾向和同性别的人组队。"],"spreg":["空间回归与地理加权","变量之间的关系在不同地方是否不同。","影响工程课程开设的因素在城市和乡村是否一样。"],"abm":["主体建模","用简单规则模拟个体互动，看宏观现象怎么涌现。","模拟同伴影响下专业选择的扩散。"],"qualdesign":["质性研究设计","访谈、观察、案例研究怎么设计，研究者立场怎么交代。","访谈 12 位女性工科生的专业选择经历。"],"thematic":["主题分析与编码","从访谈文本里编码、归纳主题。","从访谈里归纳出「归属感」的几个来源。"],"discourse":["话语分析","看语言怎样建构身份和权力关系。","课程大纲里「工程师」被描述成什么样的人。"],"mixed":["混合方法","把定量和质性按一定设计结合起来，互相解释。","先用问卷找出低归属感群体，再访谈其中几位。"]};
+var LANEZH={"design":"设计与抽样","meas":"测量","reg":"回归家族","lat":"潜变量","cau":"因果推断","txt":"文本与机器学习","net":"网络与空间","qual":"质性与混合"};
+var LVZH=['地基','入门','核心','进阶','高阶'];
+var M={};N.forEach(function(a){M[a[0]]={id:a[0],lane:a[1],lv:a[2],t:a[3],pre:a[4],d:a[5],ex:a[6],ic:a[7],url:a[8],vid:a[9],zh:ZH[a[0]][0],dz:ZH[a[0]][1],exz:ZH[a[0]][2],post:[]}});
+N.forEach(function(a){a[4].forEach(function(p){M[p].post.push(a[0])})});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-var NODES = [
-  // Foundations — ICPSR's math camp and intro statistics
-  {id:'math',        c:'found',t:'Mathematics for Social Scientists', s:'planned', x:200,y:660, a:'end',   dx:-12,dy:4},
-  {id:'introstats',  c:'found',t:'Introduction to Statistics',        s:'planned', x:400,y:648, a:'start', dx:12, dy:4},
-  // Regression & inference
-  {id:'regression',  c:'reg',  t:'Regression',                        s:'draft',   x:300,y:470, a:'end',   dx:-13,dy:16},
-  {id:'mle',         c:'reg',  t:'MLE · Categorical Data',            s:'draft',   x:150,y:430, a:'end',   dx:-12,dy:4},
-  {id:'bayesian',    c:'reg',  t:'Bayesian Modeling',                 s:'draft',   x:85, y:330, a:'start', dx:11, dy:-11},
-  {id:'multilevel',  c:'reg',  t:'Multilevel Models',                 s:'draft',   x:250,y:350, a:'end',   dx:-12,dy:4},
-  {id:'longitudinal',c:'reg',  t:'Longitudinal · Time Series',        s:'draft',   x:400,y:330, a:'start', dx:12, dy:4},
-  {id:'causal',      c:'reg',  t:'Causal Inference',                  s:'draft',   x:430,y:470, a:'start', dx:12, dy:4},
-  {id:'robustness',  c:'reg',  t:'Robustness',                        s:'planned', x:270,y:585, a:'end',   dx:-12,dy:4},
-  // Critical quantitative
-  {id:'critquant',   c:'crit', t:'Critical Approaches',               s:'planned', x:120,y:135, a:'start', dx:12, dy:4},
-  {id:'race',        c:'crit', t:'Race & Ethnicity in Quant',         s:'draft',   x:270,y:75,  a:'start', dx:12, dy:4},
-  {id:'empirical',   c:'crit', t:'Modeling Social Theory',            s:'planned', x:390,y:180, a:'start', dx:12, dy:4},
-  // Spatial
-  {id:'gis',         c:'spa',  t:'GIS & Spatial Analysis',            s:'draft',   x:555,y:462, a:'middle',dx:0,  dy:24},
-  // Latent variables
-  {id:'measurement', c:'lat',  t:'Measurement & Scaling',             s:'draft',   x:470,y:622, a:'end',   dx:-12,dy:4},
-  {id:'sem',         c:'lat',  t:'Structural Equation Models',        s:'draft',   x:630,y:580, a:'start', dx:12, dy:4},
-  {id:'lpa',         c:'lat',  t:'Latent Profile Analysis',           s:'published',x:780,y:640,a:'start', dx:19, dy:5, url:'/methods/lpa.html'},
-  // Computational social science
-  {id:'ml',          c:'css',  t:'Machine Learning',                  s:'draft',   x:700,y:330, a:'end',   dx:-12,dy:4},
-  {id:'networks',    c:'css',  t:'Network Analysis',                  s:'published',x:820,y:235,a:'start', dx:19, dy:5, url:'/methods/sample-network-intro.html'},
-  {id:'ergm',        c:'css',  t:'ERGM',                              s:'published',x:892,y:150,a:'start', dx:19, dy:5, url:'/methods/ergm-derivation.html'},
-  {id:'nlp',         c:'css',  t:'NLP',                               s:'draft',   x:810,y:420, a:'end',   dx:-12,dy:4},
-  {id:'llm',         c:'css',  t:'LLM',                               s:'draft',   x:940,y:345, a:'start', dx:12, dy:4},
-  {id:'text',        c:'css',  t:'Text Analysis',                     s:'draft',   x:880,y:495, a:'start', dx:12, dy:4}
-];
+/* ---------- index: plain list, always there ---------- */
+document.getElementById('mgroups').innerHTML=LANES.map(function(l){
+  var items=N.filter(function(a){return a[1]===l[0]}).sort(function(a,b){return a[2]-b[2]});
+  return '<div class="mgroup"><h3>'+l[1]+' <span class="zh-h">'+LANEZH[l[0]]+'</span></h3><ul>'+items.map(function(a){var m=M[a[0]];
+    var name=(m.url?'<a href="'+m.url+'">'+esc(m.t)+'</a>':esc(m.t))+' <span class="zh-i">'+esc(m.zh)+'</span>';
+    return '<li class="'+(m.url?'is-published':'')+'">'+name+' <span class="st">'+(m.url?'Written':LV[m.lv])+'</span></li>'}).join('')+'</ul></div>';
+}).join('');
 
-/* Every line answers one question: what does ICPSR say you need first?
-   - Regression "prepares you for structural equations, MLE, Bayesian, machine learning"
-   - Multilevel "assumes familiarity with OLS regression"
-   - SEM wants "a strong background in regression" plus matrix algebra
-   - Scaling wants you "comfortable with multiple regression"
-   - Bayesian "assumes a working knowledge of OLS and MLE" */
-var EDGES = [
-  ['introstats','regression'],['math','mle'],
-  ['regression','mle'],['regression','multilevel'],['regression','longitudinal'],
-  ['regression','causal'],['regression','robustness'],['regression','ml'],
-  ['regression','measurement'],['regression','sem'],['regression','gis'],
-  ['regression','critquant'],
-  ['mle','bayesian'],
-  ['measurement','sem'],['sem','lpa'],
-  ['ml','networks'],['networks','ergm'],['ml','nlp'],['nlp','llm'],['nlp','text'],['ml','gis'],
-  ['critquant','race'],['critquant','empirical']
-];
-
-var byId={}; NODES.forEach(function(n){byId[n.id]=n});
-var STATUS={published:'Written',draft:'Drafting',planned:'Planned'};
-
-/* ---------- index: always rendered; the chart is the enhancement ---------- */
-var groups=document.getElementById('mgroups');
-CONSTELLATIONS.forEach(function(c){
-  var items=NODES.filter(function(n){return n.c===c.id});
-  if(!items.length) return;
-  var g=document.createElement('div');
-  g.className='mgroup';
-  g.innerHTML='<h3>'+c.name+'</h3><ul>'+items.map(function(n){
-    var label=n.url?'<a href="'+n.url+'">'+n.t+'</a>':n.t;
-    return '<li class="is-'+n.s+'">'+label+' <span class="st">'+STATUS[n.s]+'</span></li>';
-  }).join('')+'</ul>';
-  groups.appendChild(g);
+/* ---------- the map ---------- */
+var LW=168,CW=186,NW=170,NH=42,GY=6,PAD=10,TOP=40,W=LW+5*CW,y=TOP,pos={};
+LANES.forEach(function(l){
+  var cells=[0,1,2,3,4].map(function(v){return N.filter(function(a){return a[1]===l[0]&&a[2]===v}).map(function(a){return a[0]})});
+  var mx=Math.max.apply(null,[1].concat(cells.map(function(c){return c.length})));
+  var h=mx*(NH+GY)-GY+2*PAD;pos[l[0]]=[y,h];
+  cells.forEach(function(c,v){var sh=c.length*(NH+GY)-GY,off=(h-2*PAD-sh)/2;
+    c.forEach(function(id,i){M[id].x=LW+v*CW+(CW-NW)/2;M[id].y=y+PAD+off+i*(NH+GY)})});
+  y+=h+6;
 });
+var svg=document.getElementById('lmap'),s='';
+svg.setAttribute('viewBox','0 0 '+W+' '+(y+2));
+LV.forEach(function(l,i){s+='<text class="lvh" x="'+(LW+i*CW+CW/2)+'" y="18" text-anchor="middle">'+l+'</text><text class="lvs" x="'+(LW+i*CW+CW/2)+'" y="33" text-anchor="middle">'+LVZH[i]+'</text>'});
+LANES.forEach(function(l){var p=pos[l[0]];
+  s+='<rect class="lanebg" x="0" y="'+p[0]+'" width="'+W+'" height="'+p[1]+'" rx="8"/>';
+  s+='<text class="lane" x="12" y="'+(p[0]+p[1]/2-3)+'">'+esc(l[1])+'</text><text class="lanez" x="12" y="'+(p[0]+p[1]/2+14)+'">'+LANEZH[l[0]]+'</text>';
+});
+var e='';
+N.forEach(function(a){var t=M[a[0]];a[4].forEach(function(p){var f=M[p],sx=f.x+NW,sy=f.y+NH/2,tx=t.x,ty=t.y+NH/2,dx=Math.max(26,(tx-sx)/2);
+  e+='<path class="e" data-f="'+p+'" data-t="'+t.id+'" d="M'+sx+','+sy+' C'+(sx+dx)+','+sy+' '+(tx-dx)+','+ty+' '+tx+','+ty+'"/>'})});
+var n='';
+N.forEach(function(a){var m=M[a[0]],label=m.t.length>26?m.t.slice(0,25)+'\u2026':m.t;
+  n+='<g class="n'+(m.url?' w':'')+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+esc(m.t+' '+m.zh)+'" transform="translate('+m.x+','+m.y+')"><title>'+esc(m.t+' / '+m.zh)+'</title><rect width="'+NW+'" height="'+NH+'" rx="6"/><text class="a" x="10" y="17">'+esc(label)+'</text><text class="z" x="10" y="33">'+esc(m.zh)+'</text></g>'});
+svg.innerHTML=s+'<g>'+e+'</g>'+n;
 
-/* ---------- the plate ---------- */
-if(!matchMedia('(max-width: 900px)').matches){
-  var plate=document.getElementById('plate'), sky=document.getElementById('sky');
-  plate.hidden=false;
-  var NS='http://www.w3.org/2000/svg';
-  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
-  function add(p,t,a){var e=el(t,a);p.appendChild(e);return e}
-  function hull(pts){
-    var p=pts.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
-    function half(src){var h=[];src.forEach(function(q){
-      while(h.length>1&&(h[h.length-1][0]-h[h.length-2][0])*(q[1]-h[h.length-2][1])-(h[h.length-1][1]-h[h.length-2][1])*(q[0]-h[h.length-2][0])<=0)h.pop();
-      h.push(q)});return h}
-    return half(p).slice(0,-1).concat(half(p.slice().reverse()).slice(0,-1));
-  }
-
-  /* plate furniture: a double rule, a faint graticule, an engraved caption */
-  add(sky,'rect',{x:10,y:10,width:980,height:700,class:'frame-outer'});
-  add(sky,'rect',{x:17,y:17,width:966,height:686,class:'frame-inner'});
-  var defs=add(sky,'defs',{});
-  var clip=add(defs,'clipPath',{id:'plateclip'});
-  add(clip,'rect',{x:17,y:17,width:966,height:686});
-  var gg=add(sky,'g',{'clip-path':'url(#plateclip)'});
-  [[470,330],[350,245],[230,160],[110,75]].forEach(function(r){
-    add(gg,'ellipse',{cx:500,cy:360,rx:r[0],ry:r[1],class:'grat'});
-  });
-  for(var a=0;a<180;a+=22.5){
-    var rad=a*Math.PI/180, dx=Math.cos(rad)*520, dy=Math.sin(rad)*360;
-    add(gg,'line',{x1:500-dx,y1:360-dy,x2:500+dx,y2:360+dy,class:'grat'});
-  }
-  add(sky,'text',{x:500,y:700,class:'plate-cap','text-anchor':'middle'})
-    .textContent='Plate I · A Map of Methods · sequenced after the ICPSR Summer Program';
-
-  CONSTELLATIONS.forEach(function(c){
-    var pts=NODES.filter(function(n){return n.c===c.id}).map(function(n){return [n.x,n.y]});
-    if(!pts.length) return;
-    var cx=pts.reduce(function(s,p){return s+p[0]},0)/pts.length,
-        cy=pts.reduce(function(s,p){return s+p[1]},0)/pts.length, pad=30, top;
-    if(pts.length<3){
-      var x0=Math.min.apply(null,pts.map(function(p){return p[0]})),
-          x1=Math.max.apply(null,pts.map(function(p){return p[0]})),
-          y0=Math.min.apply(null,pts.map(function(p){return p[1]})),
-          y1=Math.max.apply(null,pts.map(function(p){return p[1]}));
-      add(sky,'rect',{x:x0-pad,y:y0-pad,width:(x1-x0)+pad*2,height:(y1-y0)+pad*2,rx:pad,class:'hull'});
-      top=[(x0+x1)/2,y0-pad];
-    }else{
-      var h=hull(pts).map(function(p){var dx=p[0]-cx,dy=p[1]-cy,d=Math.hypot(dx,dy)||1;
-        return [p[0]+dx/d*pad,p[1]+dy/d*pad]});
-      add(sky,'polygon',{points:h.map(function(p){return p.join(',')}).join(' '),class:'hull'});
-      top=h.reduce(function(a,b){return b[1]<a[1]?b:a});
-    }
-    var lx=Math.min(880,Math.max(120,top[0]));
-    add(sky,'text',{x:lx,y:Math.max(34,top[1]-10),class:'cons','text-anchor':'middle'}).textContent=c.name;
-  });
-
-  EDGES.forEach(function(e){
-    var a=byId[e[0]],b=byId[e[1]];
-    var l=add(sky,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'edge'});
-    l.dataset.a=e[0];l.dataset.b=e[1];
-  });
-
-  var STAR='M0,-11 L2.1,-3.4 L5.6,-5.6 L3.4,-2.1 L11,0 L3.4,2.1 L5.6,5.6 L2.1,3.4 L0,11 L-2.1,3.4 L-5.6,5.6 L-3.4,2.1 L-11,0 L-3.4,-2.1 L-5.6,-5.6 L-2.1,-3.4 Z';
-  NODES.forEach(function(n){
-    var g=add(sky,'g',{class:'node '+n.s});
-    g.dataset.id=n.id;
-    if(n.s==='published'){
-      add(g,'circle',{cx:n.x,cy:n.y,r:18,class:'halo'});
-      add(g,'path',{d:STAR,transform:'translate('+n.x+','+n.y+')',class:'core'});
-    }else{
-      add(g,'circle',{cx:n.x,cy:n.y,r:n.s==='draft'?4.2:2.4,class:'core'});
-    }
-    add(g,'text',{x:n.x+n.dx,y:n.y+n.dy,class:'lbl','text-anchor':n.a}).textContent=n.t;
-    add(g,'circle',{cx:n.x,cy:n.y,r:24,fill:'transparent'});
-  });
-
-  var readout=document.getElementById('readout');
-  function highlight(id){
-    var on={},needs=[],leads=[];on[id]=1;
-    EDGES.forEach(function(e){
-      if(e[1]===id){on[e[0]]=1;needs.push(byId[e[0]].t)}
-      if(e[0]===id){on[e[1]]=1;leads.push(byId[e[1]].t)}
-    });
-    plate.classList.add('hot');
-    [].forEach.call(sky.querySelectorAll('.node'),function(g){g.classList.toggle('on',!!on[g.dataset.id])});
-    [].forEach.call(sky.querySelectorAll('.edge'),function(l){l.classList.toggle('on',l.dataset.a===id||l.dataset.b===id)});
-    var n=byId[id];
-    readout.innerHTML='<span class="t">'+n.t+'</span><span class="s">'+STATUS[n.s]+'</span><span class="r">'+
-      (needs.length?'Learn first: '+needs.join(', '):'Start here')+
-      (leads.length?' &nbsp;·&nbsp; Opens up: '+leads.join(', '):'')+'</span>';
-  }
-  function clear(){
-    plate.classList.remove('hot');
-    [].forEach.call(sky.querySelectorAll('.on'),function(e){e.classList.remove('on')});
-    readout.innerHTML='<span class="idle">Hover a star</span>';
-  }
-  [].forEach.call(sky.querySelectorAll('.node'),function(g){
-    g.addEventListener('mouseenter',function(){highlight(g.dataset.id)});
-    g.addEventListener('mouseleave',clear);
-    var n=byId[g.dataset.id];
-    if(n.url) g.addEventListener('click',function(){location.href=n.url});
-  });
+function walk(id,k,set){set=set||{};M[id][k].forEach(function(x){if(!set[x]){set[x]=1;walk(x,k,set)}});return set}
+var read=document.getElementById('lmap-read');
+function chips(ids,c){return ids.length?'<span class="lmap-chips">'+ids.map(function(i){return '<button class="'+c+'" data-go="'+i+'">'+esc(M[i].t)+'<small>'+esc(M[i].zh)+'</small></button>'}).join('')+'</span>':'<span class="none">none 无</span>'}
+function pick(id){
+  var A=walk(id,'pre'),D=walk(id,'post'),m=M[id];
+  [].forEach.call(svg.querySelectorAll('.n'),function(g){var i=g.dataset.id;
+    g.classList.toggle('sel',i===id);g.classList.toggle('pre',!!A[i]);g.classList.toggle('post',!!D[i]);g.classList.toggle('dim',i!==id&&!A[i]&&!D[i])});
+  [].forEach.call(svg.querySelectorAll('.e'),function(p){var f=p.dataset.f,t=p.dataset.t;
+    var po=!!D[t]&&(!!D[f]||f===id),pr=!!A[f]&&(!!A[t]||t===id);
+    p.classList.toggle('post',po);p.classList.toggle('pre',pr&&!po);p.classList.toggle('dim',!pr&&!po)});
+  var lane=LANES.filter(function(l){return l[0]===m.lane})[0][1];
+  read.innerHTML='<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
+    '<div class="lv">'+LV[m.lv]+' '+LVZH[m.lv]+' · '+esc(lane)+' '+LANEZH[m.lane]+'</div>'+
+    ((m.url||m.vid)?'<div class="go">'+(m.url?'<a href="'+m.url+'">Read the notes 阅读笔记 \u2192</a>':'')+(m.vid?'<a href="'+m.vid+'" target="_blank">Watch 看视频 \u2192</a>':'')+'</div>':'')+
+    '<h4>What it is 是什么</h4><p>'+esc(m.d)+'</p><p class="z">'+esc(m.dz)+'</p>'+
+    '<h4>Learn first 先修</h4>'+chips(m.pre,'p')+
+    '<h4>Opens up 学完可以去</h4>'+chips(m.post,'q')+
+    '<h4>In engineering education 工程教育例子</h4><p>'+esc(m.ex)+'</p><p class="z">'+esc(m.exz)+'</p>'+
+    (m.ic?'<h4>ICPSR course 对应课程</h4><p>'+esc(m.ic)+'</p>':'');
+}
+svg.addEventListener('click',function(ev){var g=ev.target.closest('.n');if(g)pick(g.dataset.id)});
+svg.addEventListener('keydown',function(ev){var g=ev.target.closest('.n');if(!g)return;
+  if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(g.dataset.id)}});
+read.addEventListener('click',function(ev){var b=ev.target.closest('[data-go]');if(b)pick(b.dataset.go)});
+pick('lm');
 }
 </script>
