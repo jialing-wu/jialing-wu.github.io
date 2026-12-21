@@ -1,16 +1,5 @@
 # Methods Notebook navigation
+# Lesson pages (LPA, Network Analysis, ERGM) are hidden for now; add them back here when they return.
 
 - category: "__home__"
   items: []
-
-- category: "Computational Social Science"
-  items:
-    - title: "Network Analysis"
-      url: "sample-network-intro.html"
-      num: "01"
-
-- category: "Critical Quantitative"
-  items:
-    - title: "Latent Profile Analysis"
-      url: "lpa.html"
-      num: "01"

@@ -14,9 +14,9 @@ title: "Research Methods Notebook"
 </div>
 
 <h2>A map of methods <span class="zh-h">方法进阶图</span></h2>
-<p class="lmap-note">Read it left to right, from foundations to specialized methods, across eight branches. Linear regression sits near the root: most of what follows builds on it. Select a method to see what to learn first and what it opens up. Dark green boxes are written up and link to their notes.</p>
-<p class="lmap-note zh">从左往右读：从地基到高阶，共八条支线。线性回归在根部，后面大多数方法都建立在它上面。点一个方法，看它的先修和学完能去哪里。深绿色的方法已有笔记，可点开阅读。</p>
-<div class="lmap-key"><span><i style="background:#2F5D50"></i>Written up 已有笔记</span><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Opens up 后续</span></div>
+<p class="lmap-note">Read it left to right, from foundations to specialized methods, across eight branches. Linear regression sits near the root: most of what follows builds on it. Select a method to see what to learn first and what it opens up.</p>
+<p class="lmap-note zh">从左往右读：从地基到高阶，共八条支线。线性回归在根部，后面大多数方法都建立在它上面。点一个方法，看它的先修和学完能去哪里。</p>
+<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Opens up 后续</span></div>
 
 <div class="lmap-grid">
   <div class="lmap-wrap"><svg id="lmap" role="img" aria-label="A learning map of research methods in five levels and eight branches, showing which methods to learn before others"></svg></div>
@@ -32,11 +32,7 @@ title: "Research Methods Notebook"
   <div class="news-label">News</div>
   <div class="news-item">
     <span class="news-date">Dec 21, 2026</span>
-    <span>New learning map of 38 methods; the notebook is open again.</span>
-  </div>
-  <div class="news-item">
-    <span class="news-date">Feb 24, 2026</span>
-    <span>Updated Network Analysis and Latent Profile Analysis courses.</span>
+    <span>New bilingual learning map of 38 methods.</span>
   </div>
   <div class="news-item">
     <span class="news-date">Feb 23, 2026</span>
@@ -50,12 +46,6 @@ title: "Research Methods Notebook"
     <span>
       <span class="pn-title">My Website</span>
     </span>
-  </a>
-  <a class="pn-link pn-next" href="/methods/sample-network-intro.html">
-    <span>
-      <span class="pn-title">Sample Course</span>
-    </span>
-    <span class="pn-arrow">→</span>
   </a>
 </div>
 
@@ -86,7 +76,7 @@ var N=[
 ['fa','meas',3,'Factor analysis (EFA / CFA)',['relval','lm'],'Find the dimensions behind a set of items (EFA), then test that structure (CFA).','How many dimensions an engineering self-efficacy scale really has.','Measurement, Scaling, and Dimensional Analysis','',''],
 ['irt','meas',3,'Item response theory',['relval','glm'],'Places person ability and item difficulty on one scale, item by item.','Which items on a mechanics concept inventory are too hard or do not discriminate.','','',''],
 ['inv','meas',4,'Measurement invariance / DIF',['fa','irt'],'Whether a scale measures the same thing across groups.','Does a belonging scale work the same for women and men, international and domestic students?','','',''],
-['lpa','lat',2,'Latent profile / latent class analysis',['stats'],'Person-centered: find groups of people who share a pattern across several indicators.','Student profiles based on motivation and self-efficacy together.','','/methods/lpa.html',''],
+['lpa','lat',2,'Latent profile / latent class analysis',['stats'],'Person-centered: find groups of people who share a pattern across several indicators.','Student profiles based on motivation and self-efficacy together.','','',''],
 ['sem','lat',4,'Structural equation modeling',['fa','med'],'Measurement models and paths between latent variables, estimated in one model.','Classroom climate, self-efficacy and persistence, all as latent variables.','Structural Equation Models with Latent Variables','',''],
 ['lta','lat',4,'Latent transition / growth mixture',['lpa','long'],'How people move between profiles over time, or which distinct trajectories exist.','Where the "undecided" first-year profile ends up by third year.','','',''],
 ['dag','cau',2,'Potential outcomes & causal graphs',['lm','exp'],'The counterfactual framework and DAGs: when an association can be read as causal.','Confounders between joining a summer bridge program and graduating.','Causal Inference for the Social Sciences I','',''],
@@ -97,9 +87,9 @@ var N=[
 ['topic','txt',2,'Topic models',['text','stats'],'Let themes emerge from many documents, with each document\u2019s mix of themes.','How research topics in engineering education abstracts shift over a decade.','Data Science and Text Analysis','',''],
 ['ml','txt',2,'Machine learning',['lm','code'],'Prediction-first methods: trees, random forests, cross-validation, clustering.','Flagging students at risk of failing from learning-platform data.','Machine Learning: Applications in Social Science Research','',''],
 ['emb','txt',3,'Embeddings & LLM-based text analysis',['topic','ml'],'Represent meaning as vectors, or use large language models to code and classify text.','A first pass at coding thousands of course evaluations, checked by people.','Data Science and Text Analysis','',''],
-['sna','net',1,'Social network analysis',['code','stats'],'The structure of relationships: centrality, communities, brokerage.','Who works with whom in student design teams.','Network Analysis I','/methods/sample-network-intro.html',''],
+['sna','net',1,'Social network analysis',['code','stats'],'The structure of relationships: centrality, communities, brokerage.','Who works with whom in student design teams.','Network Analysis I','',''],
 ['gis','net',1,'GIS & spatial analysis',['code','stats'],'Put data on a map; look at spatial patterns and autocorrelation.','Which counties have no high-school engineering courses.','MLE II: Modeling Space and Time','',''],
-['ergm','net',3,'Network models (ERGM / SAOM)',['sna','glm'],'Test why ties form: homophily, reciprocity and more.','Do students prefer teammates of the same gender?','Network Analysis II','/methods/ergm-derivation.html',''],
+['ergm','net',3,'Network models (ERGM / SAOM)',['sna','glm'],'Test why ties form: homophily, reciprocity and more.','Do students prefer teammates of the same gender?','Network Analysis II','',''],
 ['spreg','net',3,'Spatial regression & GWR',['gis','lm','ml'],'Whether relationships between variables differ from place to place.','Do the drivers of offering engineering courses differ between urban and rural areas?','MLE II: Modeling Space and Time','',''],
 ['abm','net',3,'Agent-based modeling',['code'],'Simulate simple rules for individuals and watch group patterns emerge.','How peer influence spreads choices of major.','','',''],
 ['qualdesign','qual',1,'Qualitative research design',['design'],'Designing interview, observation and case studies; stating your positionality.','Interviews with twelve women about choosing engineering.','','',''],

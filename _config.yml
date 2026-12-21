@@ -13,5 +13,9 @@ exclude:
   - "*.backup"
   - _for_repo_root
   - draft
+  - methods/lpa.html                 # notes hidden until the video plan is settled (Dec 2026)
+  - methods/sample-network-intro.html
+  - methods/ergm-derivation.html
+  - methods/assets
 
 # Keep existing files intact (Jekyll passes through files without front matter)
