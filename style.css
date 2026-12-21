@@ -250,3 +250,4 @@ footer{padding:24px var(--pad) 32px;max-width:var(--shell);margin:0 auto;display
   .media-channel{grid-template-columns:72px 1fr;gap:16px}
   .media-avatar{width:72px;height:72px}
 }
+.section-label[id]{scroll-margin-top:calc(var(--navh) + 24px)}
