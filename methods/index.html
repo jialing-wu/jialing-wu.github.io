@@ -7,25 +7,21 @@ title: "Research Methods Notebook"
   <h1>Research Methods Notebook</h1>
 
   <div>
-    <p>One of the common frustrations in grad school: you have a research question but don't know which method fits. Statistics courses tend to either skim the surface or go deep on just one approach — rarely giving you a broad map. <span class="highlight">These AI-assisted notes aim to fill that gap, providing a brief overview of each method paired with a real paper walkthrough.</span> Topics and methods draw partly on the <a class="idx-link" href="https://www.icpsr.umich.edu/web/pages/sumprog/" target="_blank">ICPSR Summer Program</a> and <a class="idx-link" href="https://sicss.io/" target="_blank">the Summer Institute in Computational Social Science (SICSS)</a>.</p>
+    <p>Have you ever had a research question you really cared about, but no idea which method could answer it? You are not alone. Methods courses tend to either cover many methods quickly or one method in depth, and few show how the methods connect. <span class="highlight">This notebook tries to give you that bigger picture: what each method is, what it is usually used for, and what to learn before it.</span> As the OTTER Methods videos come out, each method on the map will link to its video. Topics draw partly on the <a class="idx-link" href="https://www.icpsr.umich.edu/web/pages/sumprog/" target="_blank">ICPSR Summer Program</a> and <a class="idx-link" href="https://sicss.io/" target="_blank">the Summer Institute in Computational Social Science (SICSS)</a>, and the notes are written with AI assistance.</p>
+    <p class="zh-p">有一个很想研究的问题，却不知道该用哪种方法？你并不孤单。很多方法课要么一次讲很多、点到为止，要么只深挖一种，很少告诉你方法之间怎么衔接。这本笔记想补上这张全景图：每种方法是什么、一般用来做什么、学之前要先会什么。OTTER Methods 的视频出来以后，图上每个方法都会链接到对应的视频。</p>
   </div>
 
-  <p class="author-line">Jialing Wu &nbsp;·&nbsp; <span class="author-title">Ph.D. Student, The Ohio State University &nbsp;·&nbsp; Feb 2026</span></p>
+  <p class="author-line">Jialing Wu &nbsp;·&nbsp; <span class="author-title">Ph.D. Student, The Ohio State University &nbsp;·&nbsp; Updated Dec 2026</span></p>
 </div>
 
 <h2>A map of methods <span class="zh-h">方法进阶图</span></h2>
-<p class="lmap-note">Read it left to right, from foundations to specialized methods, across eight branches. Linear regression sits near the root: most of what follows builds on it. Select a method to see what to learn first and what it opens up.</p>
-<p class="lmap-note zh">从左往右读：从地基到高阶，共八条支线。线性回归在根部，后面大多数方法都建立在它上面。点一个方法，看它的先修和学完能去哪里。</p>
-<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Opens up 后续</span></div>
+<p class="lmap-note">Think of it as a subway map for methods. Start on the left with the basics and ride toward more specialized tools on the right. Each row is one family of methods. Click any box to see what the method is, what to learn before it, and where it can take you next.</p>
+<p class="lmap-note zh">可以把它当成一张方法的地铁图：从左边的基础出发，往右走到更专门的方法；每一行是一个方法家族。点任意一个方法，就能看到它是什么、学之前要先会什么、学完可以去哪里。</p>
+<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i>Learn first 先修</span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i>Learn next 后修</span></div>
 
 <div class="lmap-grid">
   <div class="lmap-wrap"><svg id="lmap" role="img" aria-label="A learning map of research methods in five levels and eight branches, showing which methods to learn before others"></svg></div>
   <aside class="lmap-read" id="lmap-read" aria-live="polite"></aside>
-</div>
-
-<div class="mindex">
-  <h2>Index</h2>
-  <div class="mgroups" id="mgroups"></div>
 </div>
 
 <div class="news-block">
@@ -51,96 +47,112 @@ title: "Research Methods Notebook"
 
 <script>
 {
-/* One table draws the map, the reading strip and the index.
+/* One table draws the map and the reading panel; the sidebar directory comes from _data/methods_nav.yml.
    Columns are levels (what you need before), rows are branches.
-   url = written notes; video = a video for the method, when there is one. */
+   Row: id, branch, level, name, prerequisites, what it is, what it is used for, url (written notes), video. */
 var LV=['Foundations','Entry','Core','Advanced','Specialized'];
 var LANES=[['design','Design & sampling'],['meas','Measurement'],['reg','Regression family'],['lat','Latent variables'],['cau','Causal inference'],['txt','Text & machine learning'],['net','Networks & space'],['qual','Qualitative & mixed']];
-// id, lane, level, name, prerequisites, one line, engineering-education example, ICPSR course, url, video
 var N=[
-['design','design',0,'Research design',[],'Start from the research question, pick a method that can answer it, and know what threatens the conclusion.','Survey, experiment or interviews: each gives a different kind of answer to "does project-based learning help?"','','',''],
-['survey','design',1,'Survey design',['design'],'How to write items, choose scales and reduce response bias.','A questionnaire on first-year engineering students\u2019 sense of belonging.','','',''],
-['sampling','design',1,'Sampling',['design','stats'],'Where the sample comes from, whom it represents, weights and nonresponse.','Can results from students who chose to answer generalize to all engineering majors?','','',''],
-['exp','design',1,'Experimental & quasi-experimental design',['design','stats'],'Random assignment, and the designs to use when you cannot randomize.','Comparing a section taught with a new pedagogy to one taught the usual way.','','',''],
-['quantcrit','design',2,'QuantCrit',['design','lm'],'Questions the assumptions behind data and categories: how race or gender is coded, and who the comparison group is.','"Women report lower self-efficacy": compared with whom, and where does the gap come from?','Race, Ethnicity, and Quantitative Methodology I / II','',''],
-['stats','reg',0,'Descriptive & inferential statistics',[],'Means, variance, sampling distributions, tests, confidence intervals and effect sizes.','Is the difference in average homework scores between two majors more than chance?','Statistics and Data Analysis I / II','',''],
-['lm','reg',1,'Linear regression',['stats'],'Predict a continuous outcome from several variables and see each one\u2019s role while holding the others constant.','Predicting first-semester GPA from math placement scores and high-school background.','Regression Analysis','',''],
-['glm','reg',2,'Generalized linear models',['lm'],'Regression for yes/no, ordered or count outcomes, built on maximum likelihood.','Whether a student is still in engineering in year two.','MLE I: Generalized Linear Models; Categorical Data Analysis','',''],
-['inter','reg',2,'Interaction & moderation',['lm'],'When the effect of one variable depends on another.','Does mentoring help first-generation students more?','Regression Analysis','',''],
-['med','reg',2,'Mediation',['lm'],'How much of X\u2019s effect on Y passes through M.','Project-based learning raises self-efficacy, which raises persistence.','','',''],
-['mlm','reg',2,'Multilevel models',['lm'],'For nested data: estimate individual-level and group-level effects together.','Students nested in classrooms, classrooms nested in schools.','Multilevel Models I / II','',''],
-['long','reg',3,'Longitudinal & growth models',['mlm'],'Repeated measures on the same people: shape and rate of change.','How engineering identity changes from first to fourth year.','Panel Data and Longitudinal Analysis','',''],
-['surv','reg',3,'Event history / survival analysis',['glm'],'Not only whether something happens, but when.','In which semester students leave the engineering major.','','',''],
-['bayes','reg',3,'Bayesian statistics',['glm'],'Prior knowledge plus data gives a distribution for each parameter; helpful with small samples.','A 40-student program borrowing strength from earlier studies.','Bayesian Modeling for the Social Sciences I / II','',''],
-['relval','meas',2,'Reliability & validity (CTT)',['survey','stats'],'Classical test theory: how consistent scores are, and whether they measure what they claim to.','Reliability and validity evidence for an engineering identity scale.','Measurement, Scaling, and Dimensional Analysis','',''],
-['fa','meas',3,'Factor analysis (EFA / CFA)',['relval','lm'],'Find the dimensions behind a set of items (EFA), then test that structure (CFA).','How many dimensions an engineering self-efficacy scale really has.','Measurement, Scaling, and Dimensional Analysis','',''],
-['irt','meas',3,'Item response theory',['relval','glm'],'Places person ability and item difficulty on one scale, item by item.','Which items on a mechanics concept inventory are too hard or do not discriminate.','','',''],
-['inv','meas',4,'Measurement invariance / DIF',['fa','irt'],'Whether a scale measures the same thing across groups.','Does a belonging scale work the same for women and men, international and domestic students?','','',''],
-['lpa','lat',2,'Latent profile / latent class analysis',['stats'],'Person-centered: find groups of people who share a pattern across several indicators.','Student profiles based on motivation and self-efficacy together.','','',''],
-['sem','lat',4,'Structural equation modeling',['fa','med'],'Measurement models and paths between latent variables, estimated in one model.','Classroom climate, self-efficacy and persistence, all as latent variables.','Structural Equation Models with Latent Variables','',''],
-['lta','lat',4,'Latent transition / growth mixture',['lpa','long'],'How people move between profiles over time, or which distinct trajectories exist.','Where the "undecided" first-year profile ends up by third year.','','',''],
-['dag','cau',2,'Potential outcomes & causal graphs',['lm','exp'],'The counterfactual framework and DAGs: when an association can be read as causal.','Confounders between joining a summer bridge program and graduating.','Causal Inference for the Social Sciences I','',''],
-['psm','cau',3,'Matching & propensity scores',['dag','glm'],'Compare people with similar backgrounds when you cannot randomize.','Tutoring participants versus matched non-participants.','Causal Inference for the Social Sciences I / II','',''],
-['qe','cau',3,'DiD / regression discontinuity / IV',['dag','lm'],'Use policy timing, cutoffs or natural experiments to estimate causal effects.','Schools before and after adopting a new intro course, against schools that did not.','Causal Inference for the Social Sciences II','',''],
-['code','txt',0,'Data wrangling in R / Python',[],'Reading, cleaning and plotting data: the entry point to computational methods.','Turning a learning-platform export into an analysis-ready long table.','Introduction to R; Introduction to Python','',''],
-['text','txt',1,'Text as data basics',['code'],'Tokens, word counts, TF-IDF and dictionaries: turning words into data.','The most frequent words in students\u2019 reflection journals.','Data Science and Text Analysis','',''],
-['topic','txt',2,'Topic models',['text','stats'],'Let themes emerge from many documents, with each document\u2019s mix of themes.','How research topics in engineering education abstracts shift over a decade.','Data Science and Text Analysis','',''],
-['ml','txt',2,'Machine learning',['lm','code'],'Prediction-first methods: trees, random forests, cross-validation, clustering.','Flagging students at risk of failing from learning-platform data.','Machine Learning: Applications in Social Science Research','',''],
-['emb','txt',3,'Embeddings & LLM-based text analysis',['topic','ml'],'Represent meaning as vectors, or use large language models to code and classify text.','A first pass at coding thousands of course evaluations, checked by people.','Data Science and Text Analysis','',''],
-['sna','net',1,'Social network analysis',['code','stats'],'The structure of relationships: centrality, communities, brokerage.','Who works with whom in student design teams.','Network Analysis I','',''],
-['gis','net',1,'GIS & spatial analysis',['code','stats'],'Put data on a map; look at spatial patterns and autocorrelation.','Which counties have no high-school engineering courses.','MLE II: Modeling Space and Time','',''],
-['ergm','net',3,'Network models (ERGM / SAOM)',['sna','glm'],'Test why ties form: homophily, reciprocity and more.','Do students prefer teammates of the same gender?','Network Analysis II','',''],
-['spreg','net',3,'Spatial regression & GWR',['gis','lm','ml'],'Whether relationships between variables differ from place to place.','Do the drivers of offering engineering courses differ between urban and rural areas?','MLE II: Modeling Space and Time','',''],
-['abm','net',3,'Agent-based modeling',['code'],'Simulate simple rules for individuals and watch group patterns emerge.','How peer influence spreads choices of major.','','',''],
-['qualdesign','qual',1,'Qualitative research design',['design'],'Designing interview, observation and case studies; stating your positionality.','Interviews with twelve women about choosing engineering.','','',''],
-['thematic','qual',2,'Thematic analysis & coding',['qualdesign'],'Code interview text and build themes from it.','The sources of belonging that students describe.','','',''],
-['discourse','qual',3,'Discourse analysis',['thematic'],'How language builds identities and power relations.','How syllabi describe who an engineer is.','','',''],
-['mixed','qual',3,'Mixed methods',['thematic','lm'],'Combine quantitative and qualitative strands in a planned design.','A survey finds low-belonging groups; interviews then ask why.','','','']
+["design", "design", 0, "Research design", [], "Start from the research question, pick a method that can answer it, and know what threatens the conclusion.", "Use it at the start of every study, before collecting any data.", "", ""],
+["survey", "design", 1, "Survey design", ["design"], "How to write items, choose scales and reduce response bias.", "Used when you want to measure attitudes, experiences or beliefs across many people.", "", ""],
+["sampling", "design", 1, "Sampling", ["design", "stats"], "Where the sample comes from, whom it represents, weights and nonresponse.", "Used whenever you want results from a sample to speak for a larger group.", "", ""],
+["exp", "design", 1, "Experimental & quasi-experimental design", ["design", "stats"], "Random assignment, and the designs to use when you cannot randomize.", "Used to test whether an intervention, such as a new course design, actually causes a change.", "", ""],
+["quantcrit", "design", 2, "QuantCrit", ["design", "lm"], "Questions the assumptions behind data and categories: how race or gender is coded, and who the comparison group is.", "Used when studying equity with numbers, so the analysis does not hide the very gaps it studies.", "", ""],
+["stats", "reg", 0, "Descriptive & inferential statistics", [], "Means, variance, sampling distributions, tests, confidence intervals and effect sizes.", "The everyday toolkit for summarizing data and deciding whether a difference is real.", "", ""],
+["lm", "reg", 1, "Linear regression", ["stats"], "Predict a continuous outcome from several variables and see each one’s role while holding the others constant.", "The workhorse for explaining or predicting a continuous outcome, such as scores or GPA.", "", ""],
+["glm", "reg", 2, "Generalized linear models", ["lm"], "Regression for yes/no, ordered or count outcomes, built on maximum likelihood.", "Used when the outcome is not continuous: pass or fail, rankings, or counts.", "", ""],
+["inter", "reg", 2, "Interaction & moderation", ["lm"], "When the effect of one variable depends on another.", "Used when you suspect an effect is stronger for some groups than for others.", "", ""],
+["med", "reg", 2, "Mediation", ["lm"], "How much of X’s effect on Y passes through M.", "Used to explain the mechanism: why, or through what, one thing leads to another.", "", ""],
+["mlm", "reg", 2, "Multilevel models", ["lm"], "For nested data: estimate individual-level and group-level effects together.", "Used whenever people are grouped, such as students in classes or schools.", "", ""],
+["long", "reg", 3, "Longitudinal & growth models", ["mlm"], "Repeated measures on the same people: shape and rate of change.", "Used when the same people are measured several times and the question is about change.", "", ""],
+["surv", "reg", 3, "Event history / survival analysis", ["glm"], "Not only whether something happens, but when.", "Used for timing questions, such as when students leave a major or finish a degree.", "", ""],
+["bayes", "reg", 3, "Bayesian statistics", ["glm"], "Prior knowledge plus data gives a distribution for each parameter; helpful with small samples.", "Used with small samples, complex models, or when you want to build on earlier findings.", "", ""],
+["relval", "meas", 2, "Reliability & validity (CTT)", ["survey", "stats"], "Classical test theory: how consistent scores are, and whether they measure what they claim to.", "Used whenever you build or borrow a scale and need evidence that it works.", "", ""],
+["fa", "meas", 3, "Factor analysis (EFA / CFA)", ["relval", "lm"], "Find the dimensions behind a set of items (EFA), then test that structure (CFA).", "Used to check how many dimensions a questionnaire measures and which items belong together.", "", ""],
+["irt", "meas", 3, "Item response theory", ["relval", "glm"], "Places person ability and item difficulty on one scale, item by item.", "Used for tests and concept inventories, to judge each question's difficulty and quality.", "", ""],
+["inv", "meas", 4, "Measurement invariance / DIF", ["fa", "irt"], "Whether a scale measures the same thing across groups.", "Used before comparing groups on a scale, to make sure the comparison is fair.", "", ""],
+["lpa", "lat", 2, "Latent profile / latent class analysis", ["stats"], "Person-centered: find groups of people who share a pattern across several indicators.", "Used when you suspect there are different kinds of people hidden in one sample.", "", ""],
+["sem", "lat", 4, "Structural equation modeling", ["fa", "med"], "Measurement models and paths between latent variables, estimated in one model.", "Used to test a whole theory at once, with each concept measured by several items.", "", ""],
+["lta", "lat", 4, "Latent transition / growth mixture", ["lpa", "long"], "How people move between profiles over time, or which distinct trajectories exist.", "Used with repeated data to see how groups of people change or move over time.", "", ""],
+["dag", "cau", 2, "Potential outcomes & causal graphs", ["lm", "exp"], "The counterfactual framework and DAGs: when an association can be read as causal.", "Used before any causal claim, to lay out what could confound the result.", "", ""],
+["psm", "cau", 3, "Matching & propensity scores", ["dag", "glm"], "Compare people with similar backgrounds when you cannot randomize.", "Used to evaluate programs that students choose to join, where the groups differ from the start.", "", ""],
+["qe", "cau", 3, "DiD / regression discontinuity / IV", ["dag", "lm"], "Use policy timing, cutoffs or natural experiments to estimate causal effects.", "Used to evaluate policies and natural changes when a true experiment is not possible.", "", ""],
+["code", "txt", 0, "Data wrangling in R / Python", [], "Reading, cleaning and plotting data: the entry point to computational methods.", "Needed for almost every computational method that follows.", "", ""],
+["text", "txt", 1, "Text as data basics", ["code"], "Tokens, word counts, TF-IDF and dictionaries: turning words into data.", "Used when your data are words: open-ended answers, reflections, interviews or documents.", "", ""],
+["topic", "txt", 2, "Topic models", ["text", "stats"], "Let themes emerge from many documents, with each document’s mix of themes.", "Used to get an overview of what a large set of texts is about.", "", ""],
+["ml", "txt", 2, "Machine learning", ["lm", "code"], "Prediction-first methods: trees, random forests, cross-validation, clustering.", "Used when accurate prediction matters more than explaining each variable.", "", ""],
+["emb", "txt", 3, "Embeddings & LLM-based text analysis", ["topic", "ml"], "Represent meaning as vectors, or use large language models to code and classify text.", "Used to analyze large amounts of text faster, with people checking the results.", "", ""],
+["sna", "net", 1, "Social network analysis", ["code", "stats"], "The structure of relationships: centrality, communities, brokerage.", "Used when relationships are the data: collaboration, friendship, advice or citation.", "", ""],
+["gis", "net", 1, "GIS & spatial analysis", ["code", "stats"], "Put data on a map; look at spatial patterns and autocorrelation.", "Used when location matters, such as access to schools or programs.", "", ""],
+["ergm", "net", 3, "Network models (ERGM / SAOM)", ["sna", "glm"], "Test why ties form: homophily, reciprocity and more.", "Used to test why ties form, beyond describing the network.", "", ""],
+["spreg", "net", 3, "Spatial regression & GWR", ["gis", "lm", "ml"], "Whether relationships between variables differ from place to place.", "Used when what matters in one place may not matter in another.", "", ""],
+["abm", "net", 3, "Agent-based modeling", ["code"], "Simulate simple rules for individuals and watch group patterns emerge.", "Used to explore \"what if\" scenarios that are hard to observe directly.", "", ""],
+["qualdesign", "qual", 1, "Qualitative research design", ["design"], "Designing interview, observation and case studies; stating your positionality.", "Used when the question is about experience and meaning, not counts.", "", ""],
+["thematic", "qual", 2, "Thematic analysis & coding", ["qualdesign"], "Code interview text and build themes from it.", "The most common way to analyze interviews and open-ended responses.", "", ""],
+["discourse", "qual", 3, "Discourse analysis", ["thematic"], "How language builds identities and power relations.", "Used to study how language in documents or talk shapes who belongs.", "", ""],
+["mixed", "qual", 3, "Mixed methods", ["thematic", "lm"], "Combine quantitative and qualitative strands in a planned design.", "Used when numbers alone or stories alone cannot answer the question.", "", ""]
 ];
-var ZH={"design":["研究设计基础","从研究问题出发选方法，知道哪些因素会威胁结论的可信度。","同一个问题「项目式课程有没有用」，用调查、实验还是访谈，答案的分量不同。"],"survey":["问卷设计","题目怎么写、量表怎么选、怎么减少作答偏差。","设计一份测工科新生归属感的问卷。"],"sampling":["抽样","样本怎么来、能代表谁，以及权重和缺失。","只调查愿意回问卷的学生，结论能推到全体工科生吗？"],"exp":["实验与准实验设计","随机分组和没法随机时的替代设计。","两个班一个用新教法、一个不用，怎样比较才公平。"],"quantcrit":["批判定量","追问数据和分类本身的假设，比如种族、性别变量怎么编码、和谁比较。","「女生的工程自我效能低」——基准组是谁，差距从哪来。"],"stats":["描述统计与推断","均值、方差、抽样分布、假设检验、置信区间和效应量。","比较两个专业学生的平均作业分，差异是不是偶然。"],"lm":["线性回归","用几个变量预测一个连续结果，并在控制其他变量时看每个变量的作用。","用数学分班成绩和高中背景预测工科新生第一学期 GPA。"],"glm":["广义线性模型","结果是是/否、等级或次数时的回归，背后是最大似然。","预测学生第二年是否留在工程专业（是/否）。"],"inter":["交互与调节","一个变量的作用随另一个变量而变。","导师指导对成绩的帮助，在第一代大学生中是否更大。"],"med":["中介分析","X 通过 M 影响 Y 的路径有多大。","项目式学习先提升自我效能，再提升专业坚持。"],"mlm":["多层模型","数据有嵌套结构时，同时估计个体层和群体层的作用。","学生嵌套在班级里，班级嵌套在学校里。"],"long":["纵向与增长模型","同一批人测多次，看变化的轨迹和速度。","工程认同从大一到大四怎么变。"],"surv":["事件史 / 生存分析","不只问「会不会发生」，还问「什么时候发生」。","学生在第几个学期离开工程专业。"],"bayes":["贝叶斯统计","把已有知识写成先验，得到参数的概率分布；小样本时尤其有用。","一个只有 40 人的工程项目，怎样借用以往研究的信息。"],"relval":["信度与效度","经典测验理论：分数有多稳定、测的是不是想测的东西。","一份工程认同量表的 α 系数和效度证据。"],"fa":["因子分析 EFA / CFA","从一堆题目里找出背后的几个维度（EFA），再检验这个结构是否成立（CFA）。","工程自我效能量表到底有几个维度。"],"irt":["项目反应理论","把能力和题目难度放在同一把尺子上，每道题单独评估。","一份力学概念测验里哪些题太难、区分度太低。"],"inv":["测量不变性 / DIF","同一份量表在不同群体里是不是在测同一个东西。","归属感量表对男女生、国际生和本地生是否等价。"],"lpa":["潜在剖面 / 潜在类别分析","以人为中心：从多个指标里找出几类「同一种样子」的人。","按动机和自我效能把学生分成几种类型。"],"sem":["结构方程模型","把测量模型（潜变量）和变量之间的路径放在一个模型里估计。","课堂氛围 → 自我效能 → 专业坚持，三者都是潜变量。"],"lta":["潜在转变 / 增长混合","人群类型随时间怎么转换，或者有几类不同的变化轨迹。","大一的「犹豫型」学生到大三变成了哪一类。"],"dag":["因果推断基础","反事实框架和因果图：什么时候相关能当因果看。","参加暑期桥梁项目和毕业率之间，混杂因素有哪些。"],"psm":["匹配与倾向分数","没法随机时，找背景相近的人来比较。","参加和没参加辅导项目的学生，按背景配对后再比。"],"qe":["双重差分 / 断点 / 工具变量","利用政策时间点、录取分数线等自然条件估计因果效应。","学校改用新的入门课程前后，和没改的学校相比。"],"code":["R / Python 数据处理","读数据、清理、画图，是计算方法的门槛。","把课程平台导出的表整理成分析用的长格式。"],"text":["文本分析入门","分词、词频、TF-IDF、词典法：把文字变成可以算的数据。","统计学生反思日志里最常出现的词。"],"topic":["主题模型","从大量文本里自动归纳出几个主题，以及每篇文本的主题比例。","十年工程教育期刊摘要的研究主题怎么变。"],"ml":["机器学习","以预测为目标：决策树、随机森林、交叉验证，以及聚类等无监督方法。","用学习平台数据预测哪些学生可能挂科。"],"emb":["词嵌入与大模型文本分析","用向量表示词义，或用大模型给文本编码、分类。","用大模型给几千条课程评价做初步编码，再人工核对。"],"sna":["社会网络分析","研究人与人之间的关系结构：中心性、社群、结构洞。","学生团队项目里谁和谁合作、谁处在中心。"],"gis":["地理信息与空间分析","把数据放到地图上，看空间分布和空间自相关。","哪些县的高中没有工程类课程。"],"ergm":["网络统计模型","检验网络关系为什么会形成，比如同质性、互惠。","学生是不是更倾向和同性别的人组队。"],"spreg":["空间回归与地理加权","变量之间的关系在不同地方是否不同。","影响工程课程开设的因素在城市和乡村是否一样。"],"abm":["主体建模","用简单规则模拟个体互动，看宏观现象怎么涌现。","模拟同伴影响下专业选择的扩散。"],"qualdesign":["质性研究设计","访谈、观察、案例研究怎么设计，研究者立场怎么交代。","访谈 12 位女性工科生的专业选择经历。"],"thematic":["主题分析与编码","从访谈文本里编码、归纳主题。","从访谈里归纳出「归属感」的几个来源。"],"discourse":["话语分析","看语言怎样建构身份和权力关系。","课程大纲里「工程师」被描述成什么样的人。"],"mixed":["混合方法","把定量和质性按一定设计结合起来，互相解释。","先用问卷找出低归属感群体，再访谈其中几位。"]};
+var ZH={"design": ["研究设计基础", "从研究问题出发选方法，知道哪些因素会威胁结论的可信度。", "每个研究开头、收数据之前都用得上。"], "survey": ["问卷设计", "题目怎么写、量表怎么选、怎么减少作答偏差。", "想了解很多人的态度、经历或看法时使用。"], "sampling": ["抽样", "样本怎么来、能代表谁，以及权重和缺失。", "想让样本的结论推广到更大群体时使用。"], "exp": ["实验与准实验设计", "随机分组和没法随机时的替代设计。", "想检验某个干预（比如新的教法）是否真正带来变化时使用。"], "quantcrit": ["批判定量", "追问数据和分类本身的假设，比如种族、性别变量怎么编码、和谁比较。", "用数据研究公平问题时使用，避免分析方式本身掩盖差距。"], "stats": ["描述统计与推断", "均值、方差、抽样分布、假设检验、置信区间和效应量。", "概括数据、判断差异是否真实存在的日常工具。"], "lm": ["线性回归", "用几个变量预测一个连续结果，并在控制其他变量时看每个变量的作用。", "解释或预测分数、GPA 这类连续结果的主力工具。"], "glm": ["广义线性模型", "结果是是/否、等级或次数时的回归，背后是最大似然。", "结果不是连续数值时使用：是否通过、等级、次数。"], "inter": ["交互与调节", "一个变量的作用随另一个变量而变。", "怀疑某个作用对不同群体大小不同时使用。"], "med": ["中介分析", "X 通过 M 影响 Y 的路径有多大。", "用来解释机制：一件事为什么、通过什么影响另一件事。"], "mlm": ["多层模型", "数据有嵌套结构时，同时估计个体层和群体层的作用。", "只要数据有分组，比如学生在班级、学校里，就会用到。"], "long": ["纵向与增长模型", "同一批人测多次，看变化的轨迹和速度。", "同一批人测了多次、关心的是变化时使用。"], "surv": ["事件史 / 生存分析", "不只问「会不会发生」，还问「什么时候发生」。", "关心「什么时候」的问题，比如何时转专业、何时毕业。"], "bayes": ["贝叶斯统计", "把已有知识写成先验，得到参数的概率分布；小样本时尤其有用。", "样本小、模型复杂，或想利用已有研究结果时使用。"], "relval": ["信度与效度", "经典测验理论：分数有多稳定、测的是不是想测的东西。", "编制或借用量表时，用来说明量表可靠、有效。"], "fa": ["因子分析 EFA / CFA", "从一堆题目里找出背后的几个维度（EFA），再检验这个结构是否成立（CFA）。", "检查问卷测了几个维度、哪些题目属于同一维度。"], "irt": ["项目反应理论", "把能力和题目难度放在同一把尺子上，每道题单独评估。", "用于测验和概念测评，评估每道题的难度和质量。"], "inv": ["测量不变性 / DIF", "同一份量表在不同群体里是不是在测同一个东西。", "比较不同群体的量表得分之前，先确认比较是公平的。"], "lpa": ["潜在剖面 / 潜在类别分析", "以人为中心：从多个指标里找出几类「同一种样子」的人。", "怀疑一个样本里藏着几类不同的人时使用。"], "sem": ["结构方程模型", "把测量模型（潜变量）和变量之间的路径放在一个模型里估计。", "一次检验整个理论模型，每个概念都由多道题测量。"], "lta": ["潜在转变 / 增长混合", "人群类型随时间怎么转换，或者有几类不同的变化轨迹。", "有追踪数据时，看不同人群如何随时间变化或转换。"], "dag": ["因果推断基础", "反事实框架和因果图：什么时候相关能当因果看。", "做因果结论之前使用，先理清有哪些混杂因素。"], "psm": ["匹配与倾向分数", "没法随机时，找背景相近的人来比较。", "评估学生自愿参加的项目时使用，因为两组一开始就不同。"], "qe": ["双重差分 / 断点 / 工具变量", "利用政策时间点、录取分数线等自然条件估计因果效应。", "做不了真正的实验时，用来评估政策和自然发生的变化。"], "code": ["R / Python 数据处理", "读数据、清理、画图，是计算方法的门槛。", "后面几乎所有计算方法都需要它。"], "text": ["文本分析入门", "分词、词频、TF-IDF、词典法：把文字变成可以算的数据。", "数据是文字时使用：开放题、反思、访谈、文件。"], "topic": ["主题模型", "从大量文本里自动归纳出几个主题，以及每篇文本的主题比例。", "想快速了解一大批文本在讲什么时使用。"], "ml": ["机器学习", "以预测为目标：决策树、随机森林、交叉验证，以及聚类等无监督方法。", "更看重预测准不准、而不是解释每个变量时使用。"], "emb": ["词嵌入与大模型文本分析", "用向量表示词义，或用大模型给文本编码、分类。", "用来更快地分析大量文本，结果需要有人核对。"], "sna": ["社会网络分析", "研究人与人之间的关系结构：中心性、社群、结构洞。", "数据本身是关系时使用：合作、友谊、求助、引用。"], "gis": ["地理信息与空间分析", "把数据放到地图上，看空间分布和空间自相关。", "地理位置很重要时使用，比如学校或项目的可达性。"], "ergm": ["网络统计模型", "检验网络关系为什么会形成，比如同质性、互惠。", "不只描述网络，而是检验关系为什么会形成。"], "spreg": ["空间回归与地理加权", "变量之间的关系在不同地方是否不同。", "怀疑某个因素在一些地方重要、在另一些地方不重要时使用。"], "abm": ["主体建模", "用简单规则模拟个体互动，看宏观现象怎么涌现。", "探索难以直接观察的「如果……会怎样」情景。"], "qualdesign": ["质性研究设计", "访谈、观察、案例研究怎么设计，研究者立场怎么交代。", "问题关于经历和意义、而不是数量时使用。"], "thematic": ["主题分析与编码", "从访谈文本里编码、归纳主题。", "分析访谈和开放题最常用的方法。"], "discourse": ["话语分析", "看语言怎样建构身份和权力关系。", "研究文件或对话里的语言怎样影响「谁属于这里」。"], "mixed": ["混合方法", "把定量和质性按一定设计结合起来，互相解释。", "只靠数字或只靠故事都回答不了问题时使用。"]};
 var LANEZH={"design":"设计与抽样","meas":"测量","reg":"回归家族","lat":"潜变量","cau":"因果推断","txt":"文本与机器学习","net":"网络与空间","qual":"质性与混合"};
 var LVZH=['地基','入门','核心','进阶','高阶'];
-var M={};N.forEach(function(a){M[a[0]]={id:a[0],lane:a[1],lv:a[2],t:a[3],pre:a[4],d:a[5],ex:a[6],ic:a[7],url:a[8],vid:a[9],zh:ZH[a[0]][0],dz:ZH[a[0]][1],exz:ZH[a[0]][2],post:[]}});
+var M={};N.forEach(function(a){M[a[0]]={id:a[0],lane:a[1],lv:a[2],t:a[3],pre:a[4],d:a[5],u:a[6],url:a[7],vid:a[8],zh:ZH[a[0]][0],dz:ZH[a[0]][1],uz:ZH[a[0]][2],post:[]}});
 N.forEach(function(a){a[4].forEach(function(p){M[p].post.push(a[0])})});
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-/* ---------- index: plain list, always there ---------- */
-document.getElementById('mgroups').innerHTML=LANES.map(function(l){
-  var items=N.filter(function(a){return a[1]===l[0]}).sort(function(a,b){return a[2]-b[2]});
-  return '<div class="mgroup"><h3>'+l[1]+' <span class="zh-h">'+LANEZH[l[0]]+'</span></h3><ul>'+items.map(function(a){var m=M[a[0]];
-    var name=(m.url?'<a href="'+m.url+'">'+esc(m.t)+'</a>':esc(m.t))+' <span class="zh-i">'+esc(m.zh)+'</span>';
-    return '<li class="'+(m.url?'is-published':'')+'">'+name+' <span class="st">'+(m.url?'Written':LV[m.lv])+'</span></li>'}).join('')+'</ul></div>';
-}).join('');
-
 /* ---------- the map ---------- */
-var LW=168,CW=186,NW=170,NH=42,GY=6,PAD=10,TOP=40,W=LW+5*CW,y=TOP,pos={};
-LANES.forEach(function(l){
-  var cells=[0,1,2,3,4].map(function(v){return N.filter(function(a){return a[1]===l[0]&&a[2]===v}).map(function(a){return a[0]})});
-  var mx=Math.max.apply(null,[1].concat(cells.map(function(c){return c.length})));
-  var h=mx*(NH+GY)-GY+2*PAD;pos[l[0]]=[y,h];
-  cells.forEach(function(c,v){var sh=c.length*(NH+GY)-GY,off=(h-2*PAD-sh)/2;
-    c.forEach(function(id,i){M[id].x=LW+v*CW+(CW-NW)/2;M[id].y=y+PAD+off+i*(NH+GY)})});
-  y+=h+6;
-});
-var svg=document.getElementById('lmap'),s='';
-svg.setAttribute('viewBox','0 0 '+W+' '+(y+2));
-LV.forEach(function(l,i){s+='<text class="lvh" x="'+(LW+i*CW+CW/2)+'" y="18" text-anchor="middle">'+l+'</text><text class="lvs" x="'+(LW+i*CW+CW/2)+'" y="33" text-anchor="middle">'+LVZH[i]+'</text>'});
-LANES.forEach(function(l){var p=pos[l[0]];
-  s+='<rect class="lanebg" x="0" y="'+p[0]+'" width="'+W+'" height="'+p[1]+'" rx="8"/>';
-  s+='<text class="lane" x="12" y="'+(p[0]+p[1]/2-3)+'">'+esc(l[1])+'</text><text class="lanez" x="12" y="'+(p[0]+p[1]/2+14)+'">'+LANEZH[l[0]]+'</text>';
-});
-var e='';
-N.forEach(function(a){var t=M[a[0]];a[4].forEach(function(p){var f=M[p],sx=f.x+NW,sy=f.y+NH/2,tx=t.x,ty=t.y+NH/2,dx=Math.max(26,(tx-sx)/2);
-  e+='<path class="e" data-f="'+p+'" data-t="'+t.id+'" d="M'+sx+','+sy+' C'+(sx+dx)+','+sy+' '+(tx-dx)+','+ty+' '+tx+','+ty+'"/>'})});
-var n='';
-N.forEach(function(a){var m=M[a[0]],label=m.t.length>26?m.t.slice(0,25)+'\u2026':m.t;
-  n+='<g class="n'+(m.url?' w':'')+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+esc(m.t+' '+m.zh)+'" transform="translate('+m.x+','+m.y+')"><title>'+esc(m.t+' / '+m.zh)+'</title><rect width="'+NW+'" height="'+NH+'" rx="6"/><text class="a" x="10" y="17">'+esc(label)+'</text><text class="z" x="10" y="33">'+esc(m.zh)+'</text></g>'});
-svg.innerHTML=s+'<g>'+e+'</g>'+n;
+var LW=168,CW=200,NW=168,GY=8,PAD=12,TOP=42,LH=15,svg=document.getElementById('lmap'),cur='lm';
+var ctx=document.createElement('canvas').getContext('2d');
+function wrap(t){ /* split the English name into lines that fit the box, never cut */
+  ctx.font='600 12.5px Inter, system-ui, sans-serif';
+  var words=t.split(' '),lines=[],line='';
+  words.forEach(function(w){var tryl=line?line+' '+w:w;
+    if(line&&ctx.measureText(tryl).width>NW-20){lines.push(line);line=w}else line=tryl});
+  lines.push(line);return lines;
+}
+function corner(pts){ /* polyline with small rounded corners */
+  var d='M'+pts[0][0]+','+pts[0][1];
+  for(var i=1;i<pts.length-1;i++){var p=pts[i-1],c=pts[i],n=pts[i+1];
+    var ux=Math.sign(c[0]-p[0]),uy=Math.sign(c[1]-p[1]),vx=Math.sign(n[0]-c[0]),vy=Math.sign(n[1]-c[1]);
+    var r=Math.min(6,(Math.abs(c[0]-p[0])+Math.abs(c[1]-p[1]))/2,(Math.abs(n[0]-c[0])+Math.abs(n[1]-c[1]))/2);
+    d+=' L'+(c[0]-ux*r)+','+(c[1]-uy*r)+' Q'+c[0]+','+c[1]+' '+(c[0]+vx*r)+','+(c[1]+vy*r)}
+  var l=pts[pts.length-1];return d+' L'+l[0]+','+l[1];
+}
+function draw(){
+  var W=LW+5*CW,y=TOP,pos={},s='',e='',n='';
+  N.forEach(function(a){var m=M[a[0]];m.lines=wrap(m.t);m.h=10+LH*m.lines.length+20});
+  LANES.forEach(function(l){
+    var cells=[0,1,2,3,4].map(function(v){return N.filter(function(a){return a[1]===l[0]&&a[2]===v}).map(function(a){return a[0]})});
+    var hs=cells.map(function(c){return c.reduce(function(t,id){return t+M[id].h+GY},0)-(c.length?GY:0)});
+    var h=Math.max(44,Math.max.apply(null,hs))+2*PAD;pos[l[0]]=[y,h];
+    cells.forEach(function(c,v){var yy=y+(h-hs[v])/2;
+      c.forEach(function(id){M[id].x=LW+v*CW+(CW-NW)/2;M[id].y=yy;yy+=M[id].h+GY})});
+    y+=h+6;
+  });
+  svg.setAttribute('viewBox','0 0 '+W+' '+(y+2));
+  LV.forEach(function(l,i){s+='<text class="lvh" x="'+(LW+i*CW+CW/2)+'" y="18" text-anchor="middle">'+l+'</text><text class="lvs" x="'+(LW+i*CW+CW/2)+'" y="34" text-anchor="middle">'+LVZH[i]+'</text>'});
+  LANES.forEach(function(l){var p=pos[l[0]];
+    s+='<rect class="lanebg" x="0" y="'+p[0]+'" width="'+W+'" height="'+p[1]+'" rx="8"/>';
+    s+='<text class="lane" x="12" y="'+(p[0]+p[1]/2-3)+'">'+esc(l[1])+'</text><text class="lanez" x="12" y="'+(p[0]+p[1]/2+14)+'">'+LANEZH[l[0]]+'</text>';
+  });
+  /* edges: leave the source to the right, turn once in the gap after it, run to the target's row */
+  N.forEach(function(a){var t=M[a[0]];a[4].forEach(function(p){var f=M[p],sx=f.x+NW,sy=f.y+f.h/2,tx=t.x,ty=t.y+t.h/2,mx=sx+(CW-NW)/2;
+    var pts=Math.abs(sy-ty)<1?[[sx,sy],[tx,ty]]:[[sx,sy],[mx,sy],[mx,ty],[tx,ty]];
+    e+='<path class="e" data-f="'+p+'" data-t="'+t.id+'" d="'+corner(pts)+'"/>'})});
+  N.forEach(function(a){var m=M[a[0]],txt='';
+    m.lines.forEach(function(ln,i){txt+='<text class="a" x="10" y="'+(18+i*LH)+'">'+esc(ln)+'</text>'});
+    txt+='<text class="z" x="10" y="'+(18+m.lines.length*LH+3)+'">'+esc(m.zh)+'</text>';
+    n+='<g class="n'+(m.url?' w':'')+'" id="node-'+m.id+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+esc(m.t+' '+m.zh)+'" transform="translate('+m.x+','+m.y+')"><title>'+esc(m.t+' / '+m.zh)+'</title><rect width="'+NW+'" height="'+m.h+'" rx="6"/>'+txt+'</g>'});
+  svg.innerHTML=s+'<g>'+e+'</g>'+n;
+  pick(cur,true);
+}
 
 function walk(id,k,set){set=set||{};M[id][k].forEach(function(x){if(!set[x]){set[x]=1;walk(x,k,set)}});return set}
 var read=document.getElementById('lmap-read');
 function chips(ids,c){return ids.length?'<span class="lmap-chips">'+ids.map(function(i){return '<button class="'+c+'" data-go="'+i+'">'+esc(M[i].t)+'<small>'+esc(M[i].zh)+'</small></button>'}).join('')+'</span>':'<span class="none">none 无</span>'}
-function pick(id){
+function sidebar(id){[].forEach.call(document.querySelectorAll('.sidebar a.sb-link'),function(a){
+  a.classList.toggle('active',(a.getAttribute('href')||'').split('#')[1]===id)})}
+function pick(id,quiet){
+  if(!M[id])return;cur=id;
   var A=walk(id,'pre'),D=walk(id,'post'),m=M[id];
   [].forEach.call(svg.querySelectorAll('.n'),function(g){var i=g.dataset.id;
     g.classList.toggle('sel',i===id);g.classList.toggle('pre',!!A[i]);g.classList.toggle('post',!!D[i]);g.classList.toggle('dim',i!==id&&!A[i]&&!D[i])});
@@ -151,16 +163,23 @@ function pick(id){
   read.innerHTML='<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
     '<div class="lv">'+LV[m.lv]+' '+LVZH[m.lv]+' · '+esc(lane)+' '+LANEZH[m.lane]+'</div>'+
     ((m.url||m.vid)?'<div class="go">'+(m.url?'<a href="'+m.url+'">Read the notes 阅读笔记 \u2192</a>':'')+(m.vid?'<a href="'+m.vid+'" target="_blank">Watch 看视频 \u2192</a>':'')+'</div>':'')+
-    '<h4>What it is 是什么</h4><p>'+esc(m.d)+'</p><p class="z">'+esc(m.dz)+'</p>'+
+    '<h4>Overview 概述</h4><p>'+esc(m.d)+' '+esc(m.u)+'</p><p class="z">'+esc(m.dz)+esc(m.uz)+'</p>'+
     '<h4>Learn first 先修</h4>'+chips(m.pre,'p')+
-    '<h4>Opens up 学完可以去</h4>'+chips(m.post,'q')+
-    '<h4>In engineering education 工程教育例子</h4><p>'+esc(m.ex)+'</p><p class="z">'+esc(m.exz)+'</p>'+
-    (m.ic?'<h4>ICPSR course 对应课程</h4><p>'+esc(m.ic)+'</p>':'');
+    '<h4>Learn next 后修</h4>'+chips(m.post,'q');
+  sidebar(id);
+  if(!quiet&&history.replaceState)history.replaceState(null,'','#'+id);
 }
 svg.addEventListener('click',function(ev){var g=ev.target.closest('.n');if(g)pick(g.dataset.id)});
 svg.addEventListener('keydown',function(ev){var g=ev.target.closest('.n');if(!g)return;
   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(g.dataset.id)}});
 read.addEventListener('click',function(ev){var b=ev.target.closest('[data-go]');if(b)pick(b.dataset.go)});
-pick('lm');
+function fromHash(scroll){var id=decodeURIComponent(location.hash.slice(1));
+  if(M[id]){pick(id,true);if(scroll){var g=document.getElementById('node-'+id);
+    document.querySelector('.lmap-grid').scrollIntoView({behavior:'smooth',block:'start'});
+    if(g&&g.scrollIntoView)setTimeout(function(){g.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})},300)}}}
+window.addEventListener('hashchange',function(){fromHash(true)});
+if(M[location.hash.slice(1)])cur=location.hash.slice(1);
+draw();fromHash(!!M[location.hash.slice(1)]);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
 </script>
