@@ -698,6 +698,8 @@ body:has(.lmap-grid) .content{max-width:none}
 .lmap-read p{margin:0}
 .lmap-read p.z{color:var(--ink-faded);margin-top:3px}
 .lmap-read .none{color:var(--ink-ghost)}
+.lmap-read p.desc{font-size:13px;line-height:1.6;margin-top:12px}
+.lmap-read p.desc.z{margin-top:6px}
 .lmap-chips{display:flex;flex-wrap:wrap;gap:5px}
 .lmap-chips button{text-align:left;line-height:1.3;padding:4px 9px}
 .lmap-chips button small{display:block;font-size:11.5px;opacity:.8}
