@@ -6,7 +6,9 @@ title: "Research Methods Notebook"
 <div class="idx-header">
   <h1>Research Methods Notebook</h1>
 
-  <div>
+  <div class="idx-intro">
+  <div class="idx-video"><iframe src="https://www.youtube-nocookie.com/embed/tRWwSMTbB5c" title="OTTER Methods: Start Here, a learning map for research methods" loading="lazy" allow="encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="idx-text">
     <p>Have you ever had a research question and no idea which method fits it? Methods courses in school often go very deep into one method, and leave little time to see how methods connect or which one suits your question.</p>
     <p class="zh-p">你是不是也遇到过这样的情况：手上有一个研究问题，却不知道哪种方法适合它？学校里的方法课往往在某一种方法上讲得很深，却很少讲方法之间怎么衔接、哪种方法适合你的问题。</p>
     <p><span class="highlight">This notebook is about how you can use each method:</span> what kinds of problems it usually solves, examples, and an explanation of how the method works. Topics draw partly on the <a class="idx-link" href="https://www.icpsr.umich.edu/web/pages/sumprog/" target="_blank">ICPSR Summer Program</a> and <a class="idx-link" href="https://sicss.io/" target="_blank">the Summer Institute in Computational Social Science (SICSS)</a>, and the notes are written with AI assistance.</p>
@@ -14,33 +16,39 @@ title: "Research Methods Notebook"
     <p>The map below works like a subway map. Start on the left with the basics and move right toward more specialized methods; each row is one family of methods. Click any method to see what it is, what to learn before it, and where it can take you next.</p>
     <p class="zh-p">下面的地图可以当成一张方法的地铁图：从左边的基础出发，往右走到更专门的方法，每一行是一个方法家族。点任意一个方法，就能看到它是什么、学之前要先会什么、学完可以去哪里。</p>
   </div>
+  </div>
 
   <p class="author-line">Jialing Wu &nbsp;·&nbsp; <span class="author-title">Ph.D. Student, The Ohio State University &nbsp;·&nbsp; Updated Dec 2026</span></p>
 </div>
 
 <h2>A map of methods <span class="zh-h">方法进阶图</span></h2>
-<!-- intro video -->
-<p class="lmap-intro"><a href="https://youtu.be/tRWwSMTbB5c" target="_blank">New here? Start with this short video →</a><span lang="zh"><a href="https://youtu.be/tRWwSMTbB5c" target="_blank">第一次来？先看这支短片 →</a></span></p>
-<!-- /intro video -->
 <p class="lmap-wip"><b>Work in progress</b> This map is being revised step by step: methods are still being added, moved and removed.<span lang="zh"><b>修改中</b> 这张图正在逐步修改：方法还会增加、调整和删减。</span></p>
-<div class="lmap-key"><span><i style="background:#F6E7B4;outline:1px solid #B98A10"></i><em>Learn first<small>先修</small></em></span><span><i style="background:#E1EAE6;outline:1px solid #2F5D50"></i><em>Learn next<small>后修</small></em></span><span><i class="k-dash"></i><em>Stance can be applied to<small>立场可以用在</small></em></span></div>
+<!-- legend key -->
+<div class="mlg-key">
+<span><span class="mlg-b first">Learn first<small lang="zh">先修</small></span><i class="mlg-l"></i><span class="mlg-b this">This method<small lang="zh">当前方法</small></span><i class="mlg-l n"></i><span class="mlg-b next">Learn next<small lang="zh">后修</small></span></span>
+<span><span class="mlg-b st">Stance<small lang="zh">立场</small></span><i class="mlg-l s"></i><span class="mlg-b st">Can be applied to<small lang="zh">可以用在</small></span></span>
+</div>
+<!-- /legend key -->
 
 <div class="lmap-grid">
   <div class="lmap-wrap"><svg id="lmap" role="img" aria-label="A learning map of research methods in five levels and ten branches, coloured by way of thinking, showing which methods to learn before others"></svg></div>
   <aside class="lmap-read" id="lmap-read" aria-live="polite"></aside>
 </div>
-<div class="lmap-appr">
-<p class="la-h"><b>Ways of thinking</b><span lang="zh">思路</span></p>
-<p>The row colours group the branches by what they treat as the unit of interest.<span lang="zh">行的底色按「研究的单位是什么」把支线分组。</span></p>
-<ul>
-<li><i class="sw ap-V"></i><b>Variable-centered</b>: relations among variables, such as how belonging predicts persistence.<span lang="zh"><b>以变量为中心</b>：看变量之间的关系，比如归属感怎样预测坚持读下去。</span></li>
-<li><i class="sw ap-P"></i><b>Person-centered</b>: types of people who share a pattern.<span lang="zh"><b>以人为中心</b>：看人的类型，哪些人有相同的模式。</span></li>
-<li><i class="sw ap-R"></i><b>Relation-centered</b>: ties between people, such as who asks whom for help.<span lang="zh"><b>以关系为中心</b>：看人与人之间的关系，比如谁向谁求助。</span></li>
-<li><i class="sw ap-A"></i><b>Agent-based</b>: individuals following simple rules, simulated to see what pattern emerges for the group.<span lang="zh"><b>基于主体</b>：让个体按简单规则行动，模拟看整体会出现什么。</span></li>
-<li><i class="sw ap-0"></i><b>Plain rows</b>: design, spatial, text and qualitative methods serve any of these. Inside a coloured row, foundations such as descriptive statistics, missing data and Bayesian estimation are also used everywhere.<span lang="zh"><b>无底色的行</b>：设计、空间、文本和质性方法各种思路都会用到；有颜色的行里，描述统计、缺失数据、贝叶斯这类基础也是通用的。</span></li>
-<li><i class="sw st"></i><b>QuantCrit</b> is a stance, not a method, and can be brought to any of these.<span lang="zh"><b>批判定量</b>是立场，不是方法，可以和任何一种思路结合。</span></li>
-</ul>
+<!-- legend ways -->
+<div class="mlg-ways">
+<div class="mlg-h">Ways of thinking</div><div class="mlg-hz" lang="zh">思路</div>
+<div class="mlg-g">
+<div class="mlg-c V"><span class="mlg-p">Variable-centered</span><div class="mlg-n" lang="zh">以变量为中心</div><div class="mlg-e">How variables relate, such as whether belonging predicts persistence.</div><div class="mlg-z" lang="zh"><span>看变量之间的关系，</span><span>比如归属感能否预测坚持读下去。</span></div></div>
+<div class="mlg-c P"><span class="mlg-p">Person-centered</span><div class="mlg-n" lang="zh">以人为中心</div><div class="mlg-e">Types of people who share a pattern.</div><div class="mlg-z" lang="zh"><span>看人的类型，</span><span>哪些人有相同的模式。</span></div></div>
+<div class="mlg-c R"><span class="mlg-p">Relation-centered</span><div class="mlg-n" lang="zh">以关系为中心</div><div class="mlg-e">Ties between people, such as who asks whom for help.</div><div class="mlg-z" lang="zh"><span>看人与人之间的关系，</span><span>比如谁向谁求助。</span></div></div>
+<div class="mlg-c A"><span class="mlg-p">Agent-based</span><div class="mlg-n" lang="zh">基于主体</div><div class="mlg-e">Individuals follow simple rules, and a simulation shows what pattern emerges.</div><div class="mlg-z" lang="zh"><span>让个体按简单规则行动，</span><span>用模拟看整体会出现什么。</span></div></div>
 </div>
+<div class="mlg-q">
+<div><span class="mlg-b st">QuantCrit<small lang="zh">批判定量</small></span><div><div class="mlg-e">A stance, not a method. It can be brought to any way of thinking.</div><div class="mlg-z" lang="zh"><span>是立场，</span><span>不是方法，</span><span>可以和任何一种思路结合。</span></div></div></div>
+<div><span class="mlg-b plain">Plain rows<small lang="zh">无底色的行</small></span><div><div class="mlg-e">Used by every way of thinking. So are the foundations inside coloured rows, such as descriptive statistics, missing data and Bayesian statistics.</div><div class="mlg-z" lang="zh"><span>各种思路都会用到。</span><span>有底色的行里，</span><span>描述统计、</span><span>缺失数据、</span><span>贝叶斯这类基础也是通用的。</span></div></div></div>
+</div>
+</div>
+<!-- /legend ways -->
 
 <div class="news-block">
   <div class="news-label">News</div>
@@ -208,8 +216,9 @@ function pick(id,quiet){
   [].forEach.call(svg.querySelectorAll('.e:not(.ap)'),function(p){var f=p.dataset.f,t=p.dataset.t;
     var po=!!D[t]&&(!!D[f]||f===id),pr=!!A[f]&&(!!A[t]||t===id);
     p.classList.toggle('post',po);p.classList.toggle('pre',pr&&!po);p.classList.toggle('dim',!pr&&!po)});
-  read.innerHTML='<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
-    ((m.url||m.vid)?'<div class="go">'+(m.url?'<a href="'+m.url+'">Read the notes \u2192<small>阅读笔记</small></a>':'')+(m.vid?'<a href="'+m.vid+'" target="_blank">Watch \u2192<small>看视频</small></a>':'')+'</div>':'')+
+  read.innerHTML=(m.vid?'<a class="vt" href="'+m.vid+'" target="_blank" aria-label="Watch the video: '+esc(m.t)+' / 看视频：'+esc(m.zh)+'"><img src="https://i.ytimg.com/vi/'+m.vid.split('/').pop()+'/maxresdefault.jpg" alt="" width="1280" height="720"><i aria-hidden="true"></i></a>':'')+
+    '<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
+    (m.url?'<div class="go"><a href="'+m.url+'">Read the notes \u2192<small>阅读笔记</small></a></div>':'')+
     '<p class="desc">'+esc(m.d)+'</p><p class="desc z">'+esc(m.dz)+'</p>'+
     (m.st?'<h4>Can be applied to<small>可以用在</small></h4>'+chips(m.ap,'s')+'<p class="apn">Dashed lines: where the stance can be applied, not prerequisites.<span>虚线表示这个立场可以用在哪里，不是先修。</span></p>':
     '<h4>Learn first<small>先修</small></h4>'+chips(m.pre,'p')+
