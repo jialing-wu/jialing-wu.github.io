@@ -759,3 +759,10 @@ body:has(.lmap-grid) .idx-header p,body:has(.lmap-grid) .lmap-note{max-width:min
 .lmap-read .apn span{display:block}
 .sb-catz{display:block;text-transform:none;letter-spacing:.04em;font-size:11px;font-weight:500;margin-top:1px}
 body:has(.lmap-grid) h2 .zh-h{display:block;margin:4px 0 0}
+
+/* one slim line above the map: link to the intro video */
+.lmap-intro{margin:4px 0 10px;font-family:var(--sans);font-size:14px;line-height:1.6}
+.lmap-intro a{color:var(--red);font-weight:500;text-decoration:none}
+.lmap-intro a:hover{text-decoration:underline}
+.lmap-intro span{display:block}
+.lmap-intro span a{color:var(--ink-faded);font-weight:400}
