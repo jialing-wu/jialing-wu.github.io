@@ -216,8 +216,8 @@ function pick(id,quiet){
   [].forEach.call(svg.querySelectorAll('.e:not(.ap)'),function(p){var f=p.dataset.f,t=p.dataset.t;
     var po=!!D[t]&&(!!D[f]||f===id),pr=!!A[f]&&(!!A[t]||t===id);
     p.classList.toggle('post',po);p.classList.toggle('pre',pr&&!po);p.classList.toggle('dim',!pr&&!po)});
-  read.innerHTML=(m.vid?'<a class="vt" href="'+m.vid+'" target="_blank" aria-label="Watch the video: '+esc(m.t)+' / 看视频：'+esc(m.zh)+'"><img src="https://i.ytimg.com/vi/'+m.vid.split('/').pop()+'/maxresdefault.jpg" alt="" width="1280" height="720"><i aria-hidden="true"></i></a>':'')+
-    '<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
+  read.innerHTML='<div class="t">'+esc(m.t)+'</div><div class="tz">'+esc(m.zh)+'</div>'+
+    (m.vid?'<a class="vt" href="'+m.vid+'" target="_blank" aria-label="Watch the video: '+esc(m.t)+' / 看视频：'+esc(m.zh)+'"><img src="https://i.ytimg.com/vi/'+m.vid.split('/').pop()+'/maxresdefault.jpg" alt="" width="1280" height="720"><i aria-hidden="true"></i></a>':'')+
     (m.url?'<div class="go"><a href="'+m.url+'">Read the notes \u2192<small>阅读笔记</small></a></div>':'')+
     '<p class="desc">'+esc(m.d)+'</p><p class="desc z">'+esc(m.dz)+'</p>'+
     (m.st?'<h4>Can be applied to<small>可以用在</small></h4>'+chips(m.ap,'s')+'<p class="apn">Dashed lines: where the stance can be applied, not prerequisites.<span>虚线表示这个立场可以用在哪里，不是先修。</span></p>':
